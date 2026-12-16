@@ -1,4 +1,4 @@
-package com.smartcoffee.smart_coffee_mobile
+package com.smartcoffee.customer
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,0 +1,9 @@
+# Mobile Blocker Register — Phase 1A
+
+| ID | Status | Blocker | Evidence / impact | Resolution required |
+|---|---|---|---|---|
+| MOB-001 | OPEN — build gate blocked | No compatible JDK is available for the aligned Gradle wrapper. | Flutter selects Android Studio JDK `25.0.4.1`; Gradle 8.9 fails in its embedded Kotlin DSL version parser with `IllegalArgumentException: 25.0.4.1` at `JavaVersion.parse`. Direct wrapper inspection reports JDK `26.0.1`. Existing AGP is 8.7.0 and Kotlin plugin is 1.8.22. No JDK 17 was found in the inspected Java/Android Studio JDK locations. | Provide a compatible JDK (JDK 17 is the conservative AGP 8.7 baseline) and rerun the APK build. No JDK was installed in this task. |
+| MOB-002 | OPEN — tooling warning | Android SDK command-line tools are missing and license status is unknown. | `flutter doctor -v` reports Android SDK 36.0.0, missing `cmdline-tools`, and unknown license status. SDK platform `android-36.1` and build-tools `36.0.0` are present. | Install/authorize the required Android SDK components outside this implementation run, then rerun `flutter doctor -v` and the build. |
+| MOB-003 | INFORMATIONAL | No Android emulator or device is connected. | `flutter devices` lists Windows, Chrome, and Edge only. | Device smoke testing requires an Android emulator or device. APK build and widget tests are separate checks. |
+| MOB-004 | PLATFORM LIMITATION | iOS build and simulator verification unavailable on Windows. | No macOS/Xcode host is available. iOS identifiers are source-configured only. | Verify iOS configuration/build on an authorized macOS/Xcode host. |
+| MOB-005 | PHASE 1B GATE | Backend customer API and session contracts are not verified. | The API contract inventory is a template and contains no verified endpoints. Phase 1A issues no backend requests. | Verify actual backend contracts and approve the session architecture before Phase 1B. |

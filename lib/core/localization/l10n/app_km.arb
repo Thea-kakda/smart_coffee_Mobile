@@ -1,0 +1,28 @@
+{
+  "@@locale": "km",
+  "appName": "SMART កាហ្វេ និងនំប៉័ង",
+  "initializing": "កំពុងចាប់ផ្តើម",
+  "foundationReady": "មូលដ្ឋានកម្មវិធីរួចរាល់",
+  "configurationError": "សូមពិនិត្យការកំណត់កម្មវិធី។",
+  "retry": "ព្យាយាមម្តងទៀត",
+  "offlineNetworkUnavailable": "មិនមានការតភ្ជាប់បណ្តាញទេ។",
+  "sessionUnknown": "មិនទាន់ដឹងស្ថានភាពសម័យប្រើប្រាស់ទេ។",
+  "sessionUnauthenticated": "មិនទាន់បានចូលគណនីទេ។",
+  "diagnosticsTitle": "ព័ត៌មានវិនិច្ឆ័យសម័យប្រើប្រាស់",
+  "diagnosticsHidden": "ព័ត៌មានវិនិច្ឆ័យបច្ចេកទេសត្រូវបានលាក់នៅក្នុងកំណែផលិតកម្ម។",
+  "buildMode": "របៀបបង្កើត៖ {mode}",
+  "@buildMode": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownRoute": "មិនអាចបើកទំព័រនេះបានទេ។",
+  "debugBuild": "កំណែសម្រាប់សាកល្បង",
+  "profileBuild": "កំណែសម្រាប់វាស់ស្ទង់",
+  "releaseBuild": "កំណែផលិតកម្ម",
+  "sessionAuthenticated": "បានផ្ទៀងផ្ទាត់សម័យប្រើប្រាស់",
+  "sessionRefreshing": "កំពុងធ្វើបច្ចុប្បន្នភាពសម័យប្រើប្រាស់",
+  "sessionExpired": "សម័យប្រើប្រាស់ផុតកំណត់"
+}

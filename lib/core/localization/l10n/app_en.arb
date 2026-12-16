@@ -1,0 +1,62 @@
+{
+  "@@locale": "en",
+  "appName": "SMART Coffee & Bakery",
+  "@appName": {
+    "description": "Customer mobile app display name."
+  },
+  "initializing": "Initializing",
+  "@initializing": {
+    "description": "Status shown while the local app foundation starts."
+  },
+  "foundationReady": "Foundation ready",
+  "@foundationReady": {
+    "description": "Local setup is ready; this does not assert backend availability."
+  },
+  "configurationError": "App configuration needs attention.",
+  "@configurationError": {
+    "description": "Safe message shown for invalid local environment configuration."
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Action to re-check local initialization."
+  },
+  "offlineNetworkUnavailable": "Network unavailable.",
+  "@offlineNetworkUnavailable": {
+    "description": "Safe message for a future offline or transport failure state."
+  },
+  "sessionUnknown": "Session status is unknown.",
+  "@sessionUnknown": {
+    "description": "Session diagnostic state before session restoration is implemented."
+  },
+  "sessionUnauthenticated": "Not signed in.",
+  "@sessionUnauthenticated": {
+    "description": "Session diagnostic state for a signed-out user."
+  },
+  "diagnosticsTitle": "Session diagnostics",
+  "@diagnosticsTitle": {
+    "description": "Title for the development-only diagnostics screen."
+  },
+  "diagnosticsHidden": "Technical diagnostics are hidden in production.",
+  "@diagnosticsHidden": {
+    "description": "Message used if diagnostics are requested in a production build."
+  },
+  "buildMode": "Build mode: {mode}",
+  "@buildMode": {
+    "description": "Non-sensitive build configuration label.",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownRoute": "This page is unavailable.",
+  "@unknownRoute": {
+    "description": "Safe message for an unknown application route."
+  },
+  "debugBuild": "Debug build",
+  "profileBuild": "Profile build",
+  "releaseBuild": "Release build",
+  "sessionAuthenticated": "Authenticated session",
+  "sessionRefreshing": "Session refresh in progress",
+  "sessionExpired": "Session expired"
+}

@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.smartcoffee.smart_coffee_mobile"
+    namespace = "com.smartcoffee.customer"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -20,8 +20,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.smartcoffee.smart_coffee_mobile"
+        applicationId = "com.smartcoffee.customer"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -32,8 +31,7 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Phase 1A limitation: debug signing is temporary; production signing is not configured.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
