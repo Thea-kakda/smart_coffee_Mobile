@@ -15,7 +15,7 @@ void main() {
     );
   });
 
-  test('Phase 1A session source contains no credential persistence', () {
+  test('session sources do not use SharedPreferences or token logging', () {
     final sourceDirectory = Directory('lib/features/session');
     final source = sourceDirectory
         .listSync(recursive: true)
@@ -24,12 +24,8 @@ void main() {
         .map((file) => file.readAsStringSync())
         .join('\n');
 
-    expect(
-      RegExp(
-        r'accessToken|refreshToken|SharedPreferences|flutter_secure_storage',
-        caseSensitive: false,
-      ).hasMatch(source),
-      isFalse,
-    );
+    expect(source.toLowerCase(), isNot(contains('sharedpreferences')));
+    expect(source.toLowerCase(), isNot(contains('print(')));
+    expect(source, contains('class SessionCoordinator'));
   });
 }

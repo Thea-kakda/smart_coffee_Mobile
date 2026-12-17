@@ -35,6 +35,47 @@ List<String> _localizedValues(AppLocalizations localizations) {
     localizations.profileBuild,
     localizations.releaseBuild,
     localizations.unknownRoute,
+    localizations.brandTagline,
+    localizations.splashContinue,
+    localizations.onboardingWelcomeTitle,
+    localizations.onboardingWelcomeBody,
+    localizations.onboardingOrderingTitle,
+    localizations.onboardingOrderingBody,
+    localizations.onboardingBenefitsTitle,
+    localizations.onboardingBenefitsBody,
+    localizations.onboardingPageIndicator(1, 3),
+    localizations.back,
+    localizations.next,
+    localizations.getStarted,
+    localizations.loginTitle,
+    localizations.registerTitle,
+    localizations.fullNameLabel,
+    localizations.emailLabel,
+    localizations.passwordLabel,
+    localizations.confirmPasswordLabel,
+    localizations.preferredLanguageLabel,
+    localizations.languageEnglish,
+    localizations.languageKhmer,
+    localizations.showPassword,
+    localizations.hidePassword,
+    localizations.loginButton,
+    localizations.createAccountPrompt,
+    localizations.createAccountButton,
+    localizations.alreadyHaveAccount,
+    localizations.loginLink,
+    localizations.loginNotConnected,
+    localizations.registrationNotConnected,
+    localizations.fullNameRequired,
+    localizations.fullNameTooLong,
+    localizations.emailRequired,
+    localizations.emailInvalid,
+    localizations.emailTooLong,
+    localizations.passwordRequired,
+    localizations.passwordTooShort,
+    localizations.passwordTooLong,
+    localizations.passwordMismatch,
+    localizations.loading,
+    localizations.genericError,
   ];
 }
 
@@ -78,7 +119,7 @@ void main() {
           home: Builder(
             builder: (context) {
               values = _localizedValues(AppLocalizations.of(context));
-              return const SizedBox.shrink();
+              return Text(AppLocalizations.of(context).appName);
             },
           ),
         ),
@@ -87,6 +128,14 @@ void main() {
 
       expect(values, isNotEmpty);
       expect(values.every((value) => value.trim().isNotEmpty), isTrue);
+      expect(
+        find.text(
+          locale == AppLocaleResolution.khmer
+              ? 'SMART កាហ្វេ និងនំប៉័ង'
+              : 'SMART Coffee & Bakery',
+        ),
+        findsOneWidget,
+      );
     }
   });
 

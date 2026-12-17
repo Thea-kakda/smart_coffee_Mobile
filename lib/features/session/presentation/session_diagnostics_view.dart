@@ -16,7 +16,7 @@ final class SessionDiagnosticsView extends StatelessWidget {
       SessionStatus.unauthenticated => localizations.sessionUnauthenticated,
       SessionStatus.authenticated => localizations.sessionAuthenticated,
       SessionStatus.refreshing => localizations.sessionRefreshing,
-      SessionStatus.expired => localizations.sessionExpired,
+      SessionStatus.recoveryRequired => localizations.sessionRecoveryRequired,
     };
 
     return Scaffold(

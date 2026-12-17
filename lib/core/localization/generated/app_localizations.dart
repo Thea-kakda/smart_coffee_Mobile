@@ -202,6 +202,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session expired'**
   String get sessionExpired;
+
+  /// No description provided for @brandTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'CRAFT COFFEE • BAKED FRESH DAILY'**
+  String get brandTagline;
+
+  /// No description provided for @splashContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get splashContinue;
+
+  /// No description provided for @onboardingWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'WELCOME TO SMART COFFEE'**
+  String get onboardingWelcomeTitle;
+
+  /// No description provided for @onboardingWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover handcrafted coffee and fresh bakery products from SMART Coffee & Bakery.'**
+  String get onboardingWelcomeBody;
+
+  /// No description provided for @onboardingOrderingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ORDER WITH EASE'**
+  String get onboardingOrderingTitle;
+
+  /// No description provided for @onboardingOrderingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore our menu, customize your favorites, and prepare your pickup order.'**
+  String get onboardingOrderingBody;
+
+  /// No description provided for @onboardingBenefitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MEMBERSHIP BENEFITS'**
+  String get onboardingBenefitsTitle;
+
+  /// No description provided for @onboardingBenefitsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover your available loyalty points and customer benefits.'**
+  String get onboardingBenefitsBody;
+
+  /// No description provided for @onboardingPageIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String onboardingPageIndicator(int page, int total);
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStarted;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get loginTitle;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get registerTitle;
+
+  /// No description provided for @fullNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullNameLabel;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @preferredLanguageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred language'**
+  String get preferredLanguageLabel;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageKhmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Khmer'**
+  String get languageKhmer;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @loginButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get loginButton;
+
+  /// No description provided for @createAccountPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'New to SMART Coffee?'**
+  String get createAccountPrompt;
+
+  /// No description provided for @createAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccountButton;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @loginLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get loginLink;
+
+  /// No description provided for @loginNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in isn\'t connected yet. Your information has not been sent.'**
+  String get loginNotConnected;
+
+  /// No description provided for @registrationNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Account creation isn\'t connected yet. Your information has not been sent.'**
+  String get registrationNotConnected;
+
+  /// No description provided for @fullNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name.'**
+  String get fullNameRequired;
+
+  /// No description provided for @fullNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name must be 150 characters or fewer.'**
+  String get fullNameTooLong;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address.'**
+  String get emailRequired;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get emailInvalid;
+
+  /// No description provided for @emailTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Email must be 320 characters or fewer.'**
+  String get emailTooLong;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get passwordRequired;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 10 characters.'**
+  String get passwordTooShort;
+
+  /// No description provided for @passwordTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be 128 characters or fewer.'**
+  String get passwordTooLong;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get passwordMismatch;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait.'**
+  String get loading;
+
+  /// No description provided for @genericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get genericError;
+
+  /// No description provided for @authInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t sign you in with those details.'**
+  String get authInvalidCredentials;
+
+  /// No description provided for @authEmailAlreadyRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'An account already uses this email address.'**
+  String get authEmailAlreadyRegistered;
+
+  /// No description provided for @authGenericFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t complete that request. Please try again.'**
+  String get authGenericFailure;
+
+  /// No description provided for @sessionRecoveryRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t confirm your session. Check your connection and try again.'**
+  String get sessionRecoveryRequired;
+
+  /// No description provided for @sessionRevocationUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'This device signed out, but server revocation could not be confirmed.'**
+  String get sessionRevocationUnconfirmed;
+
+  /// No description provided for @sessionScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in'**
+  String get sessionScreenTitle;
+
+  /// No description provided for @sessionAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get sessionAccountLabel;
+
+  /// No description provided for @logoutButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get logoutButton;
+
+  /// No description provided for @logoutAllButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out all devices'**
+  String get logoutAllButton;
+
+  /// No description provided for @switchAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch account'**
+  String get switchAccountButton;
+
+  /// No description provided for @sessionRestoreButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get sessionRestoreButton;
+
+  /// No description provided for @sessionRecoveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session needs attention'**
+  String get sessionRecoveryTitle;
+
+  /// No description provided for @sessionRecoveryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t safely restore your previous session. Sign in again to continue.'**
+  String get sessionRecoveryBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

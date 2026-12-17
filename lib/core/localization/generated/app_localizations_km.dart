@@ -63,4 +63,168 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get sessionExpired => 'សម័យប្រើប្រាស់ផុតកំណត់';
+
+  @override
+  String get brandTagline => 'កាហ្វេឆុងយ៉ាងយកចិត្តទុកដាក់ • នំដុតថ្មីរាល់ថ្ងៃ';
+
+  @override
+  String get splashContinue => 'ចាប់ផ្តើម';
+
+  @override
+  String get onboardingWelcomeTitle => 'សូមស្វាគមន៍មកកាន់ SMART COFFEE';
+
+  @override
+  String get onboardingWelcomeBody => 'ស្វែងយល់ពីកាហ្វេឆុងយ៉ាងយកចិត្តទុកដាក់ និងនំដុតថ្មីៗពី SMART Coffee & Bakery។';
+
+  @override
+  String get onboardingOrderingTitle => 'បញ្ជាទិញបានយ៉ាងងាយស្រួល';
+
+  @override
+  String get onboardingOrderingBody => 'មើលម៉ឺនុយ ជ្រើសរើសអ្វីដែលអ្នកចូលចិត្ត និងរៀបចំការបញ្ជាទិញសម្រាប់ទៅយក។';
+
+  @override
+  String get onboardingBenefitsTitle => 'អត្ថប្រយោជន៍សមាជិក';
+
+  @override
+  String get onboardingBenefitsBody => 'ស្វែងយល់ពីពិន្ទុភក្ដីភាព និងអត្ថប្រយោជន៍អតិថិជនដែលមានសម្រាប់អ្នក។';
+
+  @override
+  String onboardingPageIndicator(int page, int total) {
+    return 'ទំព័រ $page នៃ $total';
+  }
+
+  @override
+  String get back => 'ត្រឡប់ក្រោយ';
+
+  @override
+  String get next => 'បន្ទាប់';
+
+  @override
+  String get getStarted => 'ចាប់ផ្តើម';
+
+  @override
+  String get loginTitle => 'សូមស្វាគមន៍មកវិញ';
+
+  @override
+  String get registerTitle => 'បង្កើតគណនីរបស់អ្នក';
+
+  @override
+  String get fullNameLabel => 'ឈ្មោះពេញ';
+
+  @override
+  String get emailLabel => 'អ៊ីមែល';
+
+  @override
+  String get passwordLabel => 'ពាក្យសម្ងាត់';
+
+  @override
+  String get confirmPasswordLabel => 'បញ្ជាក់ពាក្យសម្ងាត់';
+
+  @override
+  String get preferredLanguageLabel => 'ភាសាដែលចូលចិត្ត';
+
+  @override
+  String get languageEnglish => 'ភាសាអង់គ្លេស';
+
+  @override
+  String get languageKhmer => 'ភាសាខ្មែរ';
+
+  @override
+  String get showPassword => 'បង្ហាញពាក្យសម្ងាត់';
+
+  @override
+  String get hidePassword => 'លាក់ពាក្យសម្ងាត់';
+
+  @override
+  String get loginButton => 'ចូលគណនី';
+
+  @override
+  String get createAccountPrompt => 'មិនទាន់មានគណនី SMART Coffee មែនទេ?';
+
+  @override
+  String get createAccountButton => 'បង្កើតគណនី';
+
+  @override
+  String get alreadyHaveAccount => 'មានគណនីរួចហើយមែនទេ?';
+
+  @override
+  String get loginLink => 'ចូលគណនី';
+
+  @override
+  String get loginNotConnected => 'មិនទាន់អាចចូលគណនីបានទេ។ ព័ត៌មានរបស់អ្នកមិនត្រូវបានផ្ញើទេ។';
+
+  @override
+  String get registrationNotConnected => 'មិនទាន់អាចបង្កើតគណនីបានទេ។ ព័ត៌មានរបស់អ្នកមិនត្រូវបានផ្ញើទេ។';
+
+  @override
+  String get fullNameRequired => 'សូមបញ្ចូលឈ្មោះពេញរបស់អ្នក។';
+
+  @override
+  String get fullNameTooLong => 'ឈ្មោះពេញត្រូវមានមិនលើសពី ១៥០ តួអក្សរ។';
+
+  @override
+  String get emailRequired => 'សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែល។';
+
+  @override
+  String get emailInvalid => 'សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ។';
+
+  @override
+  String get emailTooLong => 'អ៊ីមែលត្រូវមានមិនលើសពី ៣២០ តួអក្សរ។';
+
+  @override
+  String get passwordRequired => 'សូមបញ្ចូលពាក្យសម្ងាត់។';
+
+  @override
+  String get passwordTooShort => 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ១០ តួអក្សរ។';
+
+  @override
+  String get passwordTooLong => 'ពាក្យសម្ងាត់ត្រូវមានមិនលើសពី ១២៨ តួអក្សរ។';
+
+  @override
+  String get passwordMismatch => 'ពាក្យសម្ងាត់មិនត្រូវគ្នាទេ។';
+
+  @override
+  String get loading => 'សូមរង់ចាំ។';
+
+  @override
+  String get genericError => 'មានបញ្ហាកើតឡើង។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String get authInvalidCredentials => 'យើងមិនអាចចូលគណនីដោយព័ត៌មាននេះបានទេ។';
+
+  @override
+  String get authEmailAlreadyRegistered => 'មានគណនីប្រើអាសយដ្ឋានអ៊ីមែលនេះរួចហើយ។';
+
+  @override
+  String get authGenericFailure => 'យើងមិនអាចបំពេញសំណើនេះបានទេ។ សូមព្យាយាមម្ដងទៀត។';
+
+  @override
+  String get sessionRecoveryRequired => 'យើងមិនអាចបញ្ជាក់សម័យប្រើប្រាស់បានទេ។ សូមពិនិត្យការតភ្ជាប់ ហើយព្យាយាមម្ដងទៀត។';
+
+  @override
+  String get sessionRevocationUnconfirmed => 'បានចាកចេញពីឧបករណ៍នេះ ប៉ុន្តែមិនអាចបញ្ជាក់ការលុបសម័យនៅម៉ាស៊ីនមេបានទេ។';
+
+  @override
+  String get sessionScreenTitle => 'បានចូលគណនី';
+
+  @override
+  String get sessionAccountLabel => 'គណនី';
+
+  @override
+  String get logoutButton => 'ចាកចេញ';
+
+  @override
+  String get logoutAllButton => 'ចាកចេញពីគ្រប់ឧបករណ៍';
+
+  @override
+  String get switchAccountButton => 'ប្ដូរគណនី';
+
+  @override
+  String get sessionRestoreButton => 'ព្យាយាមម្ដងទៀត';
+
+  @override
+  String get sessionRecoveryTitle => 'សម័យប្រើប្រាស់ត្រូវការការយកចិត្តទុកដាក់';
+
+  @override
+  String get sessionRecoveryBody => 'យើងមិនអាចស្ដារសម័យប្រើប្រាស់មុនដោយសុវត្ថិភាពបានទេ។ សូមចូលគណនីម្ដងទៀត។';
 }

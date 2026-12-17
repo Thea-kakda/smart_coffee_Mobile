@@ -28,7 +28,7 @@ abstract final class SmartCoffeeTheme {
       surface: SmartCoffeeTokens.warmSurface,
     ).copyWith(
       primary: SmartCoffeeTokens.caramel,
-      onPrimary: Colors.white,
+      onPrimary: SmartCoffeeTokens.coffeeBrown,
       secondary: SmartCoffeeTokens.textSecondary,
       onSecondary: Colors.white,
       surface: SmartCoffeeTokens.warmSurface,

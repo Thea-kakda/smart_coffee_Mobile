@@ -53,9 +53,22 @@ void main() {
   test('bare 401 maps to a typed unauthenticated API error', () {
     final response = ApiErrorResponse.fromHttpResponse(401, '');
 
+    expect(response.statusCode, 401);
     expect(response.error.code, 'UNAUTHENTICATED');
     expect(response.error.message, 'Authentication is required.');
     expect(response.requestId, isNull);
+  });
+
+  test('403 remains a forbidden response rather than unauthenticated', () {
+    final response = ApiErrorResponse.fromHttpResponse(
+      403,
+      '{"success":false,"error":{"code":"FORBIDDEN",'
+      '"message":"Access is denied.","details":null}}',
+    );
+
+    expect(response.statusCode, 403);
+    expect(response.error.code, 'FORBIDDEN');
+    expect(response.error.code, isNot('UNAUTHENTICATED'));
   });
 
   test('malformed JSON is mapped to a safe typed exception', () {

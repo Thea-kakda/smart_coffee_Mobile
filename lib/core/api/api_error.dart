@@ -55,9 +55,10 @@ final class ApiErrorResponse {
     required this.error,
     this.requestId,
     this.timestamp,
+    this.statusCode,
   });
 
-  factory ApiErrorResponse.fromJson(ApiJsonObject json) {
+  factory ApiErrorResponse.fromJson(ApiJsonObject json, {int? statusCode}) {
     if (requiredApiBool(json, 'success')) {
       throw const FormatException('Expected an error API envelope.');
     }
@@ -67,21 +68,26 @@ final class ApiErrorResponse {
       error: ApiError.fromJson(apiJsonObjectFromValue(json['error'])),
       requestId: optionalApiString(json, 'requestId'),
       timestamp: optionalApiTimestamp(json, 'timestamp'),
+      statusCode: statusCode,
     );
   }
 
   factory ApiErrorResponse.fromHttpResponse(int statusCode, String body) {
     if (statusCode == 401 && body.trim().isEmpty) {
-      return const ApiErrorResponse(
+      return ApiErrorResponse(
         success: false,
         error: ApiError(
           code: 'UNAUTHENTICATED',
           message: 'Authentication is required.',
         ),
+        statusCode: statusCode,
       );
     }
     try {
-      return ApiErrorResponse.fromJson(decodeApiJsonObject(body));
+      return ApiErrorResponse.fromJson(
+        decodeApiJsonObject(body),
+        statusCode: statusCode,
+      );
     } on FormatException {
       throw const ApiException.malformedResponse();
     }
@@ -91,4 +97,5 @@ final class ApiErrorResponse {
   final ApiError error;
   final String? requestId;
   final DateTime? timestamp;
+  final int? statusCode;
 }

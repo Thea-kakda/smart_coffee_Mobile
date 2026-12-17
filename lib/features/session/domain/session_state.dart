@@ -1,18 +1,21 @@
+import 'auth_models.dart';
+
 enum SessionStatus {
   unknown,
   unauthenticated,
   authenticated,
   refreshing,
-  expired,
+  recoveryRequired,
 }
 
 final class SessionState {
-  const SessionState(this.status);
+  const SessionState(this.status, {this.user});
 
   static const unknown = SessionState(SessionStatus.unknown);
   static const unauthenticated = SessionState(SessionStatus.unauthenticated);
 
   final SessionStatus status;
+  final UserResponse? user;
 
-  SessionState afterClear() => unauthenticated;
+  SessionState afterClear() => SessionState.unauthenticated;
 }

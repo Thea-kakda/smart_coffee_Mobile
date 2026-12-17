@@ -57,3 +57,20 @@ The supplied screenshot was not present in the inspected Customer Web tree.
 Success green `#2E7552`, the 4 px spacing scale, and 48 px touch target are
 provisional mobile tokens, not approved Customer Web design tokens. No web assets
 or fonts were copied; platform fonts are used.
+
+## Phase 1A.1 Security Verification — 2026-12-16
+
+- Android main manifest declares INTERNET permission and `android:allowBackup="false"`.
+- Main/release network policy denies cleartext. Debug policy allows cleartext only to `10.0.2.2`.
+- Android namespace/application ID and iOS bundle ID are `com.smartcoffee.customer`; both display names are `SMART Coffee & Bakery`.
+- Release Android signing still uses the debug signing configuration. No production signing credentials are present in the app configuration; this build is not distribution-ready.
+- Source and dependency manifests contain no token persistence or cookie-jar implementation. Phase 1A remains session contracts only; access-token persistence and refresh-cookie handling are not implemented.
+- No production API URL or secret was found in the inspected app source/configuration.
+
+## Phase 1A.2 Public UI Security Verification — 2026-12-17
+
+- The public UI slice adds no HTTP client calls, backend endpoints, token/cookie storage, or credential persistence. Login and Registration perform local form validation only and show explicit non-connected feedback.
+- Verified registration validation constraints align with backend `RegisterRequest`: full name max 150, valid email max 320, password length 10–128, and supported language values only. Confirmation is client-only and no request payload is sent.
+- Android main manifest retains `android:allowBackup="false"`; main/release network policy denies cleartext and debug policy permits it only for `10.0.2.2`.
+- No production signing credentials, API secrets, or distribution configuration were added. The debug APK is not a production release artifact.
+- No authenticated screen or success navigation exists in this slice; subsequent authentication work remains gated on approved session contracts.
