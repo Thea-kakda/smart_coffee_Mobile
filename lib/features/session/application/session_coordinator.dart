@@ -240,6 +240,9 @@ final class SessionCoordinator extends ChangeNotifier
     _setState(const SessionState(SessionStatus.refreshing));
     try {
       final response = await _authRepository.refresh();
+      if (!_isCurrent(generation)) {
+        throw const AuthFailure(code: 'SESSION_CHANGED');
+      }
       final user = await _authRepository.currentUser(response.accessToken);
       if (!_isCurrent(generation)) {
         throw const AuthFailure(code: 'SESSION_CHANGED');

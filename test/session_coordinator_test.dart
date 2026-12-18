@@ -14,6 +14,13 @@ const _user = UserResponse(
   preferredLanguage: 'en-US',
   status: 'ACTIVE',
 );
+const _secondUser = UserResponse(
+  userId: 'user-2',
+  fullName: 'New Coffee',
+  email: 'new@example.com',
+  preferredLanguage: 'en-US',
+  status: 'ACTIVE',
+);
 
 AuthResponse _auth(String token) => AuthResponse(
   userId: _user.userId,
@@ -28,8 +35,12 @@ final class _FakeAuthRepository implements AuthRepository {
   int refreshCalls = 0;
   int logoutCalls = 0;
   bool logoutConfirmed = true;
+  AuthResponse loginResponse = _auth('access-1');
   AuthFailure? refreshFailure;
   Completer<void>? refreshGate;
+  Completer<void>? refreshStarted;
+  final currentUserTokens = <String>[];
+  UserResponse userResponse = _user;
   void Function()? onCancel;
 
   @override
@@ -41,7 +52,7 @@ final class _FakeAuthRepository implements AuthRepository {
   @override
   Future<AuthResponse> login(LoginRequest request) async {
     hasCookie = true;
-    return _auth('access-1');
+    return loginResponse;
   }
 
   @override
@@ -53,6 +64,9 @@ final class _FakeAuthRepository implements AuthRepository {
   @override
   Future<AuthResponse> refresh() async {
     refreshCalls++;
+    if (refreshStarted != null && !refreshStarted!.isCompleted) {
+      refreshStarted!.complete();
+    }
     await refreshGate?.future;
     if (refreshFailure != null) throw refreshFailure!;
     hasCookie = true;
@@ -60,7 +74,10 @@ final class _FakeAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<UserResponse> currentUser(String accessToken) async => _user;
+  Future<UserResponse> currentUser(String accessToken) async {
+    currentUserTokens.add(accessToken);
+    return userResponse;
+  }
 
   @override
   Future<void> logout() async {
@@ -111,15 +128,17 @@ void main() {
       return token;
     }
 
-    final first = coordinator.withAccessToken(request);
-    final second = coordinator.withAccessToken(request);
+    final futures = List.generate(
+      5,
+      (_) => coordinator.withAccessToken(request),
+    );
     await Future<void>.delayed(Duration.zero);
     expect(repository.refreshCalls, 1);
     repository.refreshGate!.complete();
 
-    expect(await Future.wait([first, second]), ['access-2', 'access-2']);
+    expect(await Future.wait(futures), List.filled(5, 'access-2'));
     expect(repository.refreshCalls, 1);
-    expect(requestCount, 4);
+    expect(requestCount, 10);
   });
 
   test('a retried 401 is returned without a second refresh', () async {
@@ -157,6 +176,68 @@ void main() {
     expect(coordinator.state.status, SessionStatus.recoveryRequired);
   });
 
+  test('transient refresh loss cannot restore the stale session', () async {
+    await coordinator.login(
+      const LoginRequest(email: 'a@b.co', password: 'pw'),
+    );
+    repository.refreshFailure = const AuthFailure(
+      code: 'NETWORK_UNAVAILABLE',
+      isTransient: true,
+    );
+    var privateRequestAttempts = 0;
+
+    await expectLater(
+      coordinator.withAccessToken((_) async {
+        privateRequestAttempts++;
+        throw const AuthFailure(code: 'AUTH_UNAUTHORIZED', statusCode: 401);
+      }),
+      throwsA(isA<AuthFailure>()),
+    );
+    expect(privateRequestAttempts, 1);
+
+    final callsBeforeRestore = repository.refreshCalls;
+    await coordinator.restore();
+    await expectLater(
+      coordinator.withAccessToken((_) async {
+        privateRequestAttempts++;
+        return 'private';
+      }),
+      throwsA(isA<AuthFailure>()),
+    );
+    expect(repository.refreshCalls, callsBeforeRestore);
+    expect(privateRequestAttempts, 1);
+    expect(repository.hasCookie, isFalse);
+    expect(coordinator.accessToken, isNull);
+    expect(coordinator.state.status, SessionStatus.recoveryRequired);
+  });
+
+  test('logout during refresh discards the late refreshed identity', () async {
+    await coordinator.login(
+      const LoginRequest(email: 'a@b.co', password: 'pw'),
+    );
+    repository.currentUserTokens.clear();
+    repository.refreshGate = Completer<void>();
+    repository.refreshStarted = Completer<void>();
+    var privateRequestsCancelled = false;
+    repository.onCancel = () => privateRequestsCancelled = true;
+
+    final request = coordinator.withAccessToken((_) async {
+      throw const AuthFailure(code: 'AUTH_UNAUTHORIZED', statusCode: 401);
+    });
+    await repository.refreshStarted!.future;
+
+    final logout = coordinator.logout();
+    repository.refreshGate!.complete();
+
+    await expectLater(request, throwsA(isA<AuthFailure>()));
+    expect(await logout, isTrue);
+    expect(privateRequestsCancelled, isTrue);
+    expect(repository.currentUserTokens, isEmpty);
+    expect(repository.hasCookie, isFalse);
+    expect(coordinator.accessToken, isNull);
+    expect(coordinator.state.status, SessionStatus.unauthenticated);
+  });
+
   test('logout clears local session and reports server result', () async {
     await coordinator.login(
       const LoginRequest(email: 'a@b.co', password: 'pw'),
@@ -190,6 +271,49 @@ void main() {
       expect(repository.hasCookie, isFalse);
       expect(coordinator.accessToken, isNull);
       expect(coordinator.state.status, SessionStatus.unauthenticated);
+    },
+  );
+
+  test(
+    'account switch during refresh discards old identity before new login',
+    () async {
+      await coordinator.login(
+        const LoginRequest(email: 'a@b.co', password: 'pw'),
+      );
+      repository.currentUserTokens.clear();
+      repository.refreshGate = Completer<void>();
+      repository.refreshStarted = Completer<void>();
+      var privateRequestsCancelled = false;
+      repository.onCancel = () => privateRequestsCancelled = true;
+
+      final request = coordinator.withAccessToken((_) async {
+        throw const AuthFailure(code: 'AUTH_UNAUTHORIZED', statusCode: 401);
+      });
+      await repository.refreshStarted!.future;
+
+      final switching = coordinator.switchAccount();
+      repository.refreshGate!.complete();
+
+      await expectLater(request, throwsA(isA<AuthFailure>()));
+      expect(await switching, isTrue);
+      expect(privateRequestsCancelled, isTrue);
+      expect(repository.currentUserTokens, isEmpty);
+      expect(coordinator.state.status, SessionStatus.unauthenticated);
+      expect(coordinator.state.user, isNull);
+
+      repository.loginResponse = AuthResponse(
+        userId: _secondUser.userId,
+        fullName: _secondUser.fullName,
+        email: _secondUser.email,
+        preferredLanguage: _secondUser.preferredLanguage,
+        accessToken: 'access-new',
+      );
+      repository.userResponse = _secondUser;
+      await coordinator.login(
+        const LoginRequest(email: 'new@example.com', password: 'pw'),
+      );
+      expect(coordinator.state.user?.userId, 'user-2');
+      expect(coordinator.accessToken, 'access-new');
     },
   );
 }
