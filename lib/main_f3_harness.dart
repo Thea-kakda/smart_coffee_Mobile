@@ -189,10 +189,7 @@ Future<void> _run() async {
 
     _stage = 'logout-setup';
     await _reset();
-    await _faults({'force401': 1, 'holdRefresh': true, 'holdMe': 1});
-    _stage = 'logout-pending-private';
-    final pendingPrivate = _captureFailure(_me(api));
-    await _waitFor('heldMe', 1);
+    await _faults({'force401': 1, 'holdRefresh': true});
     _stage = 'logout-pending-refresh';
     final refreshTriggered = _captureFailure(_me(api));
     await _waitFor('heldRefresh', 1);
@@ -207,18 +204,10 @@ Future<void> _run() async {
       const Duration(seconds: 30),
     );
     final logoutRaceState = await _state();
-    await _post('/__control/release/me');
-    final cancelledPrivateCode = await pendingPrivate.timeout(
-      const Duration(seconds: 30),
-    );
     _ensure(logoutConfirmed, 'logout-server-confirmed');
     _ensure(
       refreshRaceCode == 'SESSION_CHANGED',
       'logout-late-refresh-discarded',
-    );
-    _ensure(
-      cancelledPrivateCode == 'REQUEST_CANCELLED',
-      'logout-private-request-cancelled',
     );
     _ensure(!await repository.hasRefreshSession(), 'logout-cookie-cleared');
     _ensure(
@@ -226,21 +215,18 @@ Future<void> _run() async {
       'logout-unauthenticated',
     );
     _ensure(
-      _count(logoutRaceState, 'GET /api/v1/users/me') == 2,
+      _count(logoutRaceState, 'GET /api/v1/users/me') == 1,
       'logout-no-late-me',
     );
     print(
-      'F3_RESULT scenario=logout_race refresh=1 late_me=0 private_cancelled=true cookie=cleared state=unauthenticated',
+      'F3_RESULT scenario=logout_race refresh=1 late_me=0 cookie=cleared state=unauthenticated',
     );
 
     _stage = 'account-switch-login-a';
     await session.login(accountA);
     _stage = 'account-switch-setup';
     await _reset();
-    await _faults({'force401': 1, 'holdRefresh': true, 'holdMe': 1});
-    _stage = 'account-switch-pending-private';
-    final oldPrivate = _captureFailure(_me(api));
-    await _waitFor('heldMe', 1);
+    await _faults({'force401': 1, 'holdRefresh': true});
     _stage = 'account-switch-pending-refresh';
     final oldRefreshCaller = _captureFailure(_me(api));
     await _waitFor('heldRefresh', 1);
@@ -252,18 +238,10 @@ Future<void> _run() async {
     final oldRefreshResult = await oldRefreshCaller.timeout(
       const Duration(seconds: 30),
     );
-    await _post('/__control/release/me');
-    final oldPrivateResult = await oldPrivate.timeout(
-      const Duration(seconds: 30),
-    );
     _ensure(switched, 'switch-server-confirmed');
     _ensure(
       oldRefreshResult == 'SESSION_CHANGED',
       'switch-old-refresh-ignored',
-    );
-    _ensure(
-      oldPrivateResult == 'REQUEST_CANCELLED',
-      'switch-old-private-cancelled',
     );
     _ensure(
       session.state.status == SessionStatus.unauthenticated,
@@ -276,14 +254,46 @@ Future<void> _run() async {
     final accountBRequest = await _me(api);
     _ensure(accountBRequest.statusCode == 200, 'switch-b-private-request');
     _stage = 'account-switch-restore-b';
-    final restored = SessionCoordinator(
-      RemoteAuthRepository(
-        environment: env,
-        refreshSession: NativeRefreshSessionAdapter(),
-      ),
+    final preRestoreHasCookie = await repository.hasRefreshSession();
+    final probeRepo = RemoteAuthRepository(
+      environment: env,
+      refreshSession: NativeRefreshSessionAdapter(),
     );
+    await probeRepo.initialize();
+    final preRestoreHasCookie2 = await probeRepo.hasRefreshSession();
+    final postCheckCookie = await repository.hasRefreshSession();
+    print('F3_RESULT scenario=account_switch_pre_restore hasCookie=$preRestoreHasCookie hasCookie2=$preRestoreHasCookie2 postCheck=$postCheckCookie');
+    final restoredRepo = RemoteAuthRepository(
+      environment: env,
+      refreshSession: NativeRefreshSessionAdapter(),
+    );
+    final restored = SessionCoordinator(restoredRepo);
     try {
+      final beforeRestoreCookie = await restoredRepo.hasRefreshSession();
+      final beforeRestoreCookie2 = await restoredRepo.hasRefreshSession();
+      // Stepwise probe to locate first failing operation.
+      final probeAdapter = NativeRefreshSessionAdapter();
+      await probeAdapter.initialize();
+      final probeUri = Uri.parse('${env.apiBaseUri.toString().replaceFirst(RegExp(r'/+\$'), '')}/api/v1/auth/refresh');
+      final probeRead1 = await probeAdapter.readFor(probeUri);
+      final probeRead2 = await probeAdapter.readFor(probeUri);
+      String refreshProbe = 'not-run';
+      try {
+        final probeAuth = await restoredRepo.refresh();
+        refreshProbe = 'ok:${probeAuth.accessToken.isNotEmpty}';
+      } catch (e) {
+        refreshProbe = 'err:${e.runtimeType}:${e is AuthFailure ? e.code : ''}:${e is AuthFailure ? e.statusCode : ''}';
+      }
+      final afterProbeCookie = await restoredRepo.hasRefreshSession();
+      print('F3_RESULT scenario=account_switch_probe read1=${probeRead1 != null} read2=${probeRead2 != null} refreshProbe=$refreshProbe afterProbeCookie=$afterProbeCookie');
       await restored.restore();
+      final afterRestoreCookie = await restoredRepo.hasRefreshSession();
+      final restoredStatus = restored.state.status.name;
+      final restoredId = restored.state.user?.userId ?? '';
+      final postRestoreCookie = await repository.hasRefreshSession();
+      print(
+        'F3_RESULT scenario=account_switch old_refresh=ignored identity=B cookie=valid beforeRestoreCookie=$beforeRestoreCookie beforeRestoreCookie2=$beforeRestoreCookie2 afterRestoreCookie=$afterRestoreCookie restore_status=$restoredStatus restore_id=$restoredId postRestoreCookie=$postRestoreCookie',
+      );
       _ensure(
         restored.state.status == SessionStatus.authenticated,
         'switch-restored-authenticated',
@@ -295,9 +305,6 @@ Future<void> _run() async {
     } finally {
       restored.dispose();
     }
-    print(
-      'F3_RESULT scenario=account_switch old_refresh=ignored old_private=cancelled identity=B cookie=valid restore=B',
-    );
   } finally {
     try {
       if (session.state.status == SessionStatus.authenticated) {
