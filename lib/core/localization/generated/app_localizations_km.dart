@@ -94,6 +94,75 @@ class AppLocalizationsKm extends AppLocalizations {
   }
 
   @override
+  String get skip => 'រំលង';
+
+  @override
+  String get homeTitle => 'ទំព័រដើម';
+
+  @override
+  String get homeGreeting => 'សូមស្វាគមន៍មកកាន់ SMART COFFEE';
+
+  @override
+  String get homeBody => 'រកមើល បញ្ជាទិញ និងគ្រប់គ្រងអ្វីដែលអ្នកចូលចិត្តនៅទីនេះ នៅពេលសេវាកម្មទាំងនោះត្រូវបានភ្ជាប់។';
+
+  @override
+  String get homeStatusLabel => 'ការមើលជាមុននៃមូលដ្ឋាន';
+
+  @override
+  String get homeStatusBody => 'អេក្រង់នេះមិនមានតម្លៃ ការបញ្ជាទិញ ពិន្ទុ ឬទិន្នន័យគណនីផ្ទាល់ទេ។';
+
+  @override
+  String get homeSearchHint => 'រកកាហ្វេ នំប៉័ង និងច្រើនទៀត';
+
+  @override
+  String get homePromoLabel => 'ការរចនាគំរូ';
+
+  @override
+  String get homePromoTitle => 'ភេសជ្ជៈដែលអ្នកចូលចិត្តកំពុងរង់ចាំ';
+
+  @override
+  String get homePromoBody => 'ការមើលជាមុនអេក្រង់ដើមរបស់ SMART Coffee។';
+
+  @override
+  String get homePromoAction => 'មើលម៉ឺនុយគំរូ';
+
+  @override
+  String get homeQuickCoffee => 'កាហ្វេ';
+
+  @override
+  String get homeQuickBakery => 'នំប៉័ង';
+
+  @override
+  String get homeQuickCoupon => 'កូប៉ុង';
+
+  @override
+  String get homeQuickMembership => 'សមាជិក';
+
+  @override
+  String get homeFeaturedTitle => 'ផលិតផលគំរូ';
+
+  @override
+  String get homePreviewNotice => 'គំរូតែប៉ុណ្ណោះ — គ្មានតម្លៃ ការបញ្ជាទិញ ពិន្ទុ ឬទិន្នន័យគណនីផ្ទាល់ទេ។';
+
+  @override
+  String get homeProductIcedCoffee => 'កាហ្វេត្រជាក់';
+
+  @override
+  String get homeProductCroissant => 'នំក្រូអាសុងស្រស់';
+
+  @override
+  String get homeNavHome => 'ទំព័រដើម';
+
+  @override
+  String get homeNavMenu => 'ម៉ឺនុយ';
+
+  @override
+  String get homeNavOrders => 'ការបញ្ជាទិញ';
+
+  @override
+  String get homeNavAccount => 'គណនី';
+
+  @override
   String get back => 'ត្រឡប់ក្រោយ';
 
   @override

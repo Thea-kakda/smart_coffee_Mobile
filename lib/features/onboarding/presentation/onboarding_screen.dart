@@ -13,8 +13,13 @@ final class OnboardingScreen extends StatefulWidget {
 }
 
 final class _OnboardingScreenState extends State<OnboardingScreen> {
-  static const _pageCount = 3;
-  final _pageController = PageController();
+  static const int _pageCount = 3;
+
+  static const Color _backgroundColor = Color(0xFFF9F9F9);
+  static const Color _primaryGreen = Color(0xFF046D57);
+
+  final PageController _pageController = PageController();
+
   int _currentPage = 0;
 
   @override
@@ -28,22 +33,30 @@ final class _OnboardingScreenState extends State<OnboardingScreen> {
       context.push('/login');
       return;
     }
+
     _pageController.nextPage(
-      duration: const Duration(milliseconds: 220),
+      duration: const Duration(milliseconds: 250),
       curve: Curves.easeOut,
     );
   }
 
   void _goToPreviousPage() {
-    _pageController.previousPage(
-      duration: const Duration(milliseconds: 220),
-      curve: Curves.easeOut,
-    );
+    if (_currentPage > 0) {
+      _pageController.previousPage(
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
+    }
+  }
+
+  void _skipOnboarding() {
+    context.push('/login');
   }
 
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
+
     final pages = [
       (
         title: localizations.onboardingWelcomeTitle,
@@ -63,11 +76,13 @@ final class _OnboardingScreenState extends State<OnboardingScreen> {
     ];
 
     return Scaffold(
+      backgroundColor: _backgroundColor,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
             return Column(
               children: [
+                // Onboarding pages
                 Expanded(
                   child: Center(
                     child: ConstrainedBox(
@@ -83,25 +98,32 @@ final class _OnboardingScreenState extends State<OnboardingScreen> {
                         },
                         itemBuilder: (context, index) {
                           final page = pages[index];
+
                           return _OnboardingPage(
                             title: page.title,
                             body: page.body,
                             artwork: page.artwork,
                             maxHeight: constraints.maxHeight,
+                            showSkip: index < _pageCount - 1,
+                            skipLabel: localizations.skip,
+                            onSkip: _skipOnboarding,
                           );
                         },
                       ),
                     ),
                   ),
                 ),
+
+                // Bottom navigation
                 Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 600),
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          // Page indicator
                           Semantics(
                             label: localizations.onboardingPageIndicator(
                               _currentPage + 1,
@@ -112,7 +134,9 @@ final class _OnboardingScreenState extends State<OnboardingScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: List.generate(_pageCount, (index) {
                                   final isCurrent = index == _currentPage;
-                                  return Container(
+
+                                  return AnimatedContainer(
+                                    duration: const Duration(milliseconds: 200),
                                     width: isCurrent ? 28 : 8,
                                     height: 8,
                                     margin: const EdgeInsets.symmetric(
@@ -121,7 +145,7 @@ final class _OnboardingScreenState extends State<OnboardingScreen> {
                                     decoration: BoxDecoration(
                                       color:
                                           isCurrent
-                                              ? SmartCoffeeTokens.coffeeBrown
+                                              ? _primaryGreen
                                               : SmartCoffeeTokens.border,
                                       borderRadius: BorderRadius.circular(4),
                                     ),
@@ -130,18 +154,16 @@ final class _OnboardingScreenState extends State<OnboardingScreen> {
                               ),
                             ),
                           ),
+
                           const SizedBox(height: SmartCoffeeTokens.spacing16),
+
+                          // Navigation buttons
                           if (_currentPage == 0)
-                            SizedBox(
-                              width: double.infinity,
-                              child: FilledButton(
-                                onPressed: _goToNextPage,
-                                child: Text(localizations.next),
-                              ),
-                            )
+                            _buildNextButton(localizations.next)
                           else
                             Row(
                               children: [
+                                // Back button
                                 IconButton(
                                   onPressed: _goToPreviousPage,
                                   tooltip: localizations.back,
@@ -156,17 +178,15 @@ final class _OnboardingScreenState extends State<OnboardingScreen> {
                                     ),
                                   ),
                                 ),
-                                const SizedBox(
-                                  width: SmartCoffeeTokens.spacing12,
-                                ),
+
+                                const SizedBox(width: 12),
+
+                                // Next / Get Started
                                 Expanded(
-                                  child: FilledButton(
-                                    onPressed: _goToNextPage,
-                                    child: Text(
-                                      _currentPage == _pageCount - 1
-                                          ? localizations.getStarted
-                                          : localizations.next,
-                                    ),
+                                  child: _buildNextButton(
+                                    _currentPage == _pageCount - 1
+                                        ? localizations.getStarted
+                                        : localizations.next,
                                   ),
                                 ),
                               ],
@@ -183,7 +203,33 @@ final class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
     );
   }
+
+  Widget _buildNextButton(String label) {
+    return SizedBox(
+      width: double.infinity,
+      height: SmartCoffeeTokens.touchTarget,
+      child: FilledButton(
+        onPressed: _goToNextPage,
+        style: FilledButton.styleFrom(
+          backgroundColor: _primaryGreen,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(21),
+          ),
+        ),
+        child: Text(
+          label,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
+      ),
+    );
+  }
 }
+
+// ============================================================
+// ONBOARDING PAGE CONTENT
+// ============================================================
 
 final class _OnboardingPage extends StatelessWidget {
   const _OnboardingPage({
@@ -191,45 +237,108 @@ final class _OnboardingPage extends StatelessWidget {
     required this.body,
     required this.artwork,
     required this.maxHeight,
+    required this.showSkip,
+    required this.skipLabel,
+    required this.onSkip,
   });
 
   final String title;
   final String body;
   final OnboardingArtworkType artwork;
   final double maxHeight;
+  final bool showSkip;
+  final String skipLabel;
+  final VoidCallback onSkip;
+
+  static const Color _primaryGreen = Color(0xFF046D57);
+  static const Color _titleColor = Color(0xFF3C3C3C);
+  static const Color _bodyColor = Color(0xFF1E1E1E);
 
   @override
   Widget build(BuildContext context) {
-    final artworkHeight = (maxHeight * 0.4).clamp(128.0, 240.0).toDouble();
     final theme = Theme.of(context);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          OnboardingArtwork(type: artwork, height: artworkHeight),
-          const SizedBox(height: SmartCoffeeTokens.spacing16),
-          Semantics(
-            header: true,
-            child: Text(
-              title,
-              style: theme.textTheme.headlineSmall?.copyWith(
-                color: SmartCoffeeTokens.coffeeBrown,
-                fontWeight: FontWeight.w700,
+    final artworkHeight = (maxHeight * 0.36).clamp(160.0, 254.0).toDouble();
+
+    return Stack(
+      children: [
+        // Main content
+        SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 110, 24, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // Illustration
+              Center(
+                child: SizedBox(
+                  width: 288,
+                  height: artworkHeight,
+                  child: OnboardingArtwork(
+                    type: artwork,
+                    height: artworkHeight,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 19),
+
+              // Title
+              Semantics(
+                header: true,
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    color: _titleColor,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              // Description
+              Text(
+                body,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: _bodyColor.withValues(alpha: 0.6),
+                  fontSize: 20,
+                  height: 1.3,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        // Skip button - top right
+        if (showSkip)
+          Positioned(
+            top: 16,
+            right: 24,
+            child: TextButton(
+              onPressed: onSkip,
+              style: TextButton.styleFrom(
+                foregroundColor: _primaryGreen,
+                minimumSize: const Size(
+                  SmartCoffeeTokens.touchTarget,
+                  SmartCoffeeTokens.touchTarget,
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+              ),
+              child: Text(
+                skipLabel,
+                style: const TextStyle(
+                  color: _primaryGreen,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ),
-          const SizedBox(height: SmartCoffeeTokens.spacing12),
-          Text(
-            body,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: SmartCoffeeTokens.textSecondary,
-              height: 1.45,
-            ),
-          ),
-        ],
-      ),
+      ],
     );
   }
 }

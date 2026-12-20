@@ -21,7 +21,12 @@ Future<void> _pumpOnboarding(WidgetTester tester, {String route = '/'}) async {
   if (route != '/') {
     router.go(route);
   }
-  await tester.pumpWidget(SmartCoffeeApp(router: router));
+  await tester.pumpWidget(
+    MediaQuery(
+      data: const MediaQueryData(disableAnimations: true),
+      child: SmartCoffeeApp(router: router),
+    ),
+  );
   await tester.pumpAndSettle();
 }
 
@@ -53,7 +58,17 @@ void main() {
       ),
       findsOneWidget,
     );
+    expect(find.text('Skip'), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);
+  });
+
+  testWidgets('skip leaves onboarding for login', (tester) async {
+    await _pumpOnboarding(tester, route: '/onboarding');
+
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome back'), findsOneWidget);
   });
 
   testWidgets('next opens the ordering page', (tester) async {
@@ -148,7 +163,10 @@ void main() {
 
     await tester.pumpWidget(
       MediaQuery(
-        data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+        data: const MediaQueryData(
+          textScaler: TextScaler.linear(2),
+          disableAnimations: true,
+        ),
         child: SmartCoffeeApp(router: router),
       ),
     );

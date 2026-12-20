@@ -94,6 +94,75 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get skip => 'Skip';
+
+  @override
+  String get homeTitle => 'Home';
+
+  @override
+  String get homeGreeting => 'Welcome to SMART Coffee';
+
+  @override
+  String get homeBody => 'Browse, order, and manage your favorites here when those services are connected.';
+
+  @override
+  String get homeStatusLabel => 'Foundation preview';
+
+  @override
+  String get homeStatusBody => 'This screen contains no live prices, orders, points, or account data.';
+
+  @override
+  String get homeSearchHint => 'Find coffee, bakery, and more';
+
+  @override
+  String get homePromoLabel => 'Design preview';
+
+  @override
+  String get homePromoTitle => 'Your next favorite is brewing';
+
+  @override
+  String get homePromoBody => 'A visual preview of the SMART Coffee home experience.';
+
+  @override
+  String get homePromoAction => 'Preview menu';
+
+  @override
+  String get homeQuickCoffee => 'Coffee';
+
+  @override
+  String get homeQuickBakery => 'Bakery';
+
+  @override
+  String get homeQuickCoupon => 'Coupon';
+
+  @override
+  String get homeQuickMembership => 'Membership';
+
+  @override
+  String get homeFeaturedTitle => 'Featured preview';
+
+  @override
+  String get homePreviewNotice => 'Preview only — no live prices, orders, points, or account data.';
+
+  @override
+  String get homeProductIcedCoffee => 'Iced coffee';
+
+  @override
+  String get homeProductCroissant => 'Fresh croissant';
+
+  @override
+  String get homeNavHome => 'Home';
+
+  @override
+  String get homeNavMenu => 'Menu';
+
+  @override
+  String get homeNavOrders => 'Orders';
+
+  @override
+  String get homeNavAccount => 'Account';
+
+  @override
   String get back => 'Back';
 
   @override

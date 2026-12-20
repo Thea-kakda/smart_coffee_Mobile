@@ -5,6 +5,7 @@ import '../../core/localization/generated/app_localizations.dart';
 import '../../core/widgets/app_error_view.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
+import '../../features/home/presentation/home_screen.dart';
 import '../../features/initialization/presentation/initialization_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/session/domain/session_state.dart';
@@ -29,7 +30,8 @@ GoRouter createAppRouter({
       }
       if (status == SessionStatus.authenticated &&
           path != '/session' &&
-          path != '/session-diagnostics') {
+          path != '/session-diagnostics' &&
+          path != '/home') {
         return '/session';
       }
       if (path == '/session' && status == SessionStatus.unauthenticated) {
@@ -58,6 +60,7 @@ GoRouter createAppRouter({
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
       ),
+      GoRoute(path: '/home', builder: (context, state) => const HomeScreen()),
       GoRoute(
         path: '/login',
         builder: (context, state) => LoginScreen(onSubmit: session?.login),

@@ -1,0 +1,642 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/localization/generated/app_localizations.dart';
+import '../../../core/theme/smart_coffee_theme.dart';
+
+const _homeTeal = Color(0xFF046D57);
+const _homeTealDeep = Color(0xFF0B715C);
+const _homeGold = Color(0xFFD8C062);
+const _homeBlush = Color(0xFFE38B91);
+const _homeBlushSoft = Color(0xFFF4D3D5);
+const _homePreviewSurface = Color(0xFFEFF2EE);
+const _homeWhiteMist = Color(0x14FFFFFF);
+const _homeWhiteSoft = Color(0xD9FFFFFF);
+
+final class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+
+    return Scaffold(
+      key: const ValueKey('home-screen'),
+      backgroundColor: SmartCoffeeTokens.warmSurface,
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final maxWidth =
+                constraints.maxWidth > 600 ? 600.0 : constraints.maxWidth;
+            final sectionWidth = maxWidth - (SmartCoffeeTokens.spacing16 * 2);
+            final productCardWidth =
+                sectionWidth >= 330
+                    ? (sectionWidth - SmartCoffeeTokens.spacing12) / 2
+                    : sectionWidth;
+
+            return Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: maxWidth),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: ListView(
+                        key: const ValueKey('home-content'),
+                        padding: EdgeInsets.zero,
+                        children: [
+                          _HomeHeader(localizations: localizations),
+                          Padding(
+                            padding: const EdgeInsets.all(
+                              SmartCoffeeTokens.spacing16,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                _HomePromoCard(localizations: localizations),
+                                const SizedBox(
+                                  height: SmartCoffeeTokens.spacing24,
+                                ),
+                                _HomeQuickActions(localizations: localizations),
+                                const SizedBox(
+                                  height: SmartCoffeeTokens.spacing24,
+                                ),
+                                _HomeFeaturedSection(
+                                  localizations: localizations,
+                                  cardWidth: productCardWidth,
+                                ),
+                                const SizedBox(
+                                  height: SmartCoffeeTokens.spacing16,
+                                ),
+                                _HomePreviewNotice(
+                                  text: localizations.homePreviewNotice,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    _HomeBottomNavigation(localizations: localizations),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+final class _HomeHeader extends StatelessWidget {
+  const _HomeHeader({required this.localizations});
+
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const ValueKey('home-header'),
+      width: double.infinity,
+      decoration: const BoxDecoration(
+        color: _homeTeal,
+        borderRadius: BorderRadius.vertical(
+          bottom: Radius.circular(SmartCoffeeTokens.radius),
+        ),
+      ),
+      padding: const EdgeInsets.fromLTRB(
+        SmartCoffeeTokens.spacing16,
+        SmartCoffeeTokens.spacing16,
+        SmartCoffeeTokens.spacing16,
+        SmartCoffeeTokens.spacing24,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: SmartCoffeeTokens.touchTarget,
+                height: SmartCoffeeTokens.touchTarget,
+                decoration: const BoxDecoration(
+                  color: _homeWhiteMist,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: const Icon(
+                  Icons.local_cafe_outlined,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(width: SmartCoffeeTokens.spacing12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        localizations.homeTitle,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: SmartCoffeeTokens.spacing4),
+                    Text(
+                      localizations.homeGreeting,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: _homeWhiteSoft,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const IconButton(
+                key: ValueKey('home-notifications-preview'),
+                icon: Icon(Icons.notifications_none, color: Colors.white),
+                onPressed: null,
+              ),
+            ],
+          ),
+          const SizedBox(height: SmartCoffeeTokens.spacing16),
+          Container(
+            key: const ValueKey('home-search-preview'),
+            padding: const EdgeInsets.symmetric(
+              horizontal: SmartCoffeeTokens.spacing12,
+              vertical: SmartCoffeeTokens.spacing12,
+            ),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(SmartCoffeeTokens.radius),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.search, color: _homeTeal, size: 20),
+                const SizedBox(width: SmartCoffeeTokens.spacing12),
+                Expanded(
+                  child: Text(
+                    localizations.homeSearchHint,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: SmartCoffeeTokens.textSecondary,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+                const Icon(Icons.tune_outlined, color: _homeTeal, size: 20),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+final class _HomePromoCard extends StatelessWidget {
+  const _HomePromoCard({required this.localizations});
+
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return ClipRRect(
+      key: const ValueKey('home-promo-card'),
+      borderRadius: BorderRadius.circular(SmartCoffeeTokens.radius),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 156),
+        padding: const EdgeInsets.all(SmartCoffeeTokens.spacing16),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [_homeTealDeep, _homeTeal],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: Stack(
+          children: [
+            const Positioned(
+              right: -28,
+              bottom: -44,
+              child: Icon(Icons.local_cafe, size: 140, color: _homeWhiteMist),
+            ),
+            const Positioned(
+              right: SmartCoffeeTokens.spacing16,
+              top: SmartCoffeeTokens.spacing16,
+              child: Icon(Icons.coffee, size: 36, color: _homeGold),
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: SmartCoffeeTokens.spacing8,
+                    vertical: SmartCoffeeTokens.spacing4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: _homeWhiteMist,
+                    borderRadius: BorderRadius.circular(
+                      SmartCoffeeTokens.spacing8,
+                    ),
+                  ),
+                  child: Text(
+                    localizations.homePromoLabel,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: SmartCoffeeTokens.spacing12),
+                Text(
+                  localizations.homePromoTitle,
+                  maxLines: 2,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: SmartCoffeeTokens.spacing8),
+                Text(
+                  localizations.homePromoBody,
+                  maxLines: 3,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: _homeWhiteSoft,
+                  ),
+                ),
+                const SizedBox(height: SmartCoffeeTokens.spacing16),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: SmartCoffeeTokens.spacing12,
+                    vertical: SmartCoffeeTokens.spacing8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: _homeGold,
+                    borderRadius: BorderRadius.circular(
+                      SmartCoffeeTokens.spacing12,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          localizations.homePromoAction,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: SmartCoffeeTokens.coffeeBrown,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      const Icon(
+                        Icons.chevron_right,
+                        size: 16,
+                        color: SmartCoffeeTokens.coffeeBrown,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+final class _HomeQuickActions extends StatelessWidget {
+  const _HomeQuickActions({required this.localizations});
+
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: _HomeQuickAction(
+            actionKey: const ValueKey('home-quick-coffee'),
+            icon: Icons.local_cafe_outlined,
+            color: _homeTeal,
+            label: localizations.homeQuickCoffee,
+          ),
+        ),
+        Expanded(
+          child: _HomeQuickAction(
+            actionKey: const ValueKey('home-quick-bakery'),
+            icon: Icons.cake_outlined,
+            color: SmartCoffeeTokens.caramel,
+            label: localizations.homeQuickBakery,
+          ),
+        ),
+        Expanded(
+          child: _HomeQuickAction(
+            actionKey: const ValueKey('home-quick-coupon'),
+            icon: Icons.confirmation_number_outlined,
+            color: _homeBlush,
+            label: localizations.homeQuickCoupon,
+          ),
+        ),
+        Expanded(
+          child: _HomeQuickAction(
+            actionKey: const ValueKey('home-quick-membership'),
+            icon: Icons.workspace_premium_outlined,
+            color: _homeTealDeep,
+            label: localizations.homeQuickMembership,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+final class _HomeQuickAction extends StatelessWidget {
+  const _HomeQuickAction({
+    required this.actionKey,
+    required this.icon,
+    required this.color,
+    required this.label,
+  });
+
+  final Key actionKey;
+  final IconData icon;
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Column(
+      key: actionKey,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: SmartCoffeeTokens.touchTarget,
+          height: SmartCoffeeTokens.touchTarget,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(SmartCoffeeTokens.radius),
+            border: Border.all(color: SmartCoffeeTokens.border),
+          ),
+          alignment: Alignment.center,
+          child: Icon(icon, color: color, size: 22),
+        ),
+        const SizedBox(height: SmartCoffeeTokens.spacing8),
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.labelSmall?.copyWith(
+            color: SmartCoffeeTokens.textPrimary,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+final class _HomeFeaturedSection extends StatelessWidget {
+  const _HomeFeaturedSection({
+    required this.localizations,
+    required this.cardWidth,
+  });
+
+  final AppLocalizations localizations;
+  final double cardWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Flexible(
+              flex: 3,
+              child: Semantics(
+                header: true,
+                child: Text(
+                  localizations.homeFeaturedTitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: SmartCoffeeTokens.coffeeBrown,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: SmartCoffeeTokens.spacing8),
+            Flexible(
+              flex: 2,
+              child: Text(
+                localizations.homePromoLabel,
+                textAlign: TextAlign.end,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: SmartCoffeeTokens.textSecondary,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: SmartCoffeeTokens.spacing12),
+        Wrap(
+          spacing: SmartCoffeeTokens.spacing12,
+          runSpacing: SmartCoffeeTokens.spacing12,
+          children: [
+            SizedBox(
+              width: cardWidth,
+              child: _HomeProductCard(
+                cardKey: const ValueKey('home-product-iced-coffee'),
+                label: localizations.homeProductIcedCoffee,
+                previewLabel: localizations.homePromoLabel,
+                icon: Icons.local_cafe_outlined,
+                imageColor: _homeBlushSoft,
+                iconColor: _homeBlush,
+              ),
+            ),
+            SizedBox(
+              width: cardWidth,
+              child: _HomeProductCard(
+                cardKey: const ValueKey('home-product-croissant'),
+                label: localizations.homeProductCroissant,
+                previewLabel: localizations.homePromoLabel,
+                icon: Icons.cake_outlined,
+                imageColor: const Color(0xFFF1E8D8),
+                iconColor: SmartCoffeeTokens.caramel,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+final class _HomeProductCard extends StatelessWidget {
+  const _HomeProductCard({
+    required this.cardKey,
+    required this.label,
+    required this.previewLabel,
+    required this.icon,
+    required this.imageColor,
+    required this.iconColor,
+  });
+
+  final Key cardKey;
+  final String label;
+  final String previewLabel;
+  final IconData icon;
+  final Color imageColor;
+  final Color iconColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Container(
+      key: cardKey,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(SmartCoffeeTokens.radius),
+        border: Border.all(color: SmartCoffeeTokens.border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            height: 88,
+            color: imageColor,
+            alignment: Alignment.center,
+            child: Icon(icon, size: 40, color: iconColor),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(SmartCoffeeTokens.spacing12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: SmartCoffeeTokens.coffeeBrown,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: SmartCoffeeTokens.spacing4),
+                Text(
+                  previewLabel,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: SmartCoffeeTokens.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+final class _HomePreviewNotice extends StatelessWidget {
+  const _HomePreviewNotice({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Container(
+      key: const ValueKey('home-preview-notice'),
+      padding: const EdgeInsets.all(SmartCoffeeTokens.spacing12),
+      decoration: BoxDecoration(
+        color: _homePreviewSurface,
+        borderRadius: BorderRadius.circular(SmartCoffeeTokens.radius),
+        border: Border.all(color: SmartCoffeeTokens.border),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.info_outline, color: _homeTeal, size: 18),
+          const SizedBox(width: SmartCoffeeTokens.spacing12),
+          Expanded(
+            child: Text(
+              text,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: SmartCoffeeTokens.textSecondary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+final class _HomeBottomNavigation extends StatelessWidget {
+  const _HomeBottomNavigation({required this.localizations});
+
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const ValueKey('home-bottom-navigation'),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(top: BorderSide(color: SmartCoffeeTokens.border)),
+      ),
+      child: NavigationBar(
+        selectedIndex: 0,
+        onDestinationSelected: null,
+        backgroundColor: Colors.white,
+        indicatorColor: const Color(0xFFE3EFEA),
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        elevation: 0,
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home),
+            label: localizations.homeNavHome,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.menu_book_outlined),
+            label: localizations.homeNavMenu,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.receipt_long_outlined),
+            label: localizations.homeNavOrders,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.person_outline),
+            label: localizations.homeNavAccount,
+          ),
+        ],
+      ),
+    );
+  }
+}

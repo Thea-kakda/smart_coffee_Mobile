@@ -257,6 +257,144 @@ abstract class AppLocalizations {
   /// **'Page {page} of {total}'**
   String onboardingPageIndicator(int page, int total);
 
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get homeTitle;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to SMART Coffee'**
+  String get homeGreeting;
+
+  /// No description provided for @homeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse, order, and manage your favorites here when those services are connected.'**
+  String get homeBody;
+
+  /// No description provided for @homeStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Foundation preview'**
+  String get homeStatusLabel;
+
+  /// No description provided for @homeStatusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen contains no live prices, orders, points, or account data.'**
+  String get homeStatusBody;
+
+  /// No description provided for @homeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Find coffee, bakery, and more'**
+  String get homeSearchHint;
+
+  /// No description provided for @homePromoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Design preview'**
+  String get homePromoLabel;
+
+  /// No description provided for @homePromoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next favorite is brewing'**
+  String get homePromoTitle;
+
+  /// No description provided for @homePromoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A visual preview of the SMART Coffee home experience.'**
+  String get homePromoBody;
+
+  /// No description provided for @homePromoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview menu'**
+  String get homePromoAction;
+
+  /// No description provided for @homeQuickCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get homeQuickCoffee;
+
+  /// No description provided for @homeQuickBakery.
+  ///
+  /// In en, this message translates to:
+  /// **'Bakery'**
+  String get homeQuickBakery;
+
+  /// No description provided for @homeQuickCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon'**
+  String get homeQuickCoupon;
+
+  /// No description provided for @homeQuickMembership.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get homeQuickMembership;
+
+  /// No description provided for @homeFeaturedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured preview'**
+  String get homeFeaturedTitle;
+
+  /// No description provided for @homePreviewNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview only — no live prices, orders, points, or account data.'**
+  String get homePreviewNotice;
+
+  /// No description provided for @homeProductIcedCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Iced coffee'**
+  String get homeProductIcedCoffee;
+
+  /// No description provided for @homeProductCroissant.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh croissant'**
+  String get homeProductCroissant;
+
+  /// No description provided for @homeNavHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get homeNavHome;
+
+  /// No description provided for @homeNavMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get homeNavMenu;
+
+  /// No description provided for @homeNavOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get homeNavOrders;
+
+  /// No description provided for @homeNavAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get homeNavAccount;
+
   /// No description provided for @back.
   ///
   /// In en, this message translates to:
