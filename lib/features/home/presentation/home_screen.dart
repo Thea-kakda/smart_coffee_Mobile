@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/localization/generated/app_localizations.dart';
 import '../../../core/theme/smart_coffee_theme.dart';
@@ -75,7 +76,25 @@ final class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    _HomeBottomNavigation(localizations: localizations),
+                    _HomeBottomNavigation(
+                      localizations: localizations,
+                      onSelected: (index) {
+                        switch (index) {
+                          case 0:
+                            context.go('/home');
+                            break;
+                          case 1:
+                            context.go('/menu');
+                            break;
+                          case 2:
+                            context.go('/order-history');
+                            break;
+                          case 3:
+                            context.go('/account');
+                            break;
+                        }
+                      },
+                    ),
                   ],
                 ),
               ),
@@ -156,9 +175,10 @@ final class _HomeHeader extends StatelessWidget {
                   ],
                 ),
               ),
-              const IconButton(
-                key: ValueKey('home-notifications-preview'),
-                icon: Icon(Icons.notifications_none, color: Colors.white),
+              IconButton(
+                key: const ValueKey('home-notifications-preview'),
+                tooltip: localizations.homeNotificationsTooltip,
+                icon: const Icon(Icons.notifications_none, color: Colors.white),
                 onPressed: null,
               ),
             ],
@@ -331,6 +351,7 @@ final class _HomeQuickActions extends StatelessWidget {
             icon: Icons.local_cafe_outlined,
             color: _homeTeal,
             label: localizations.homeQuickCoffee,
+            onTap: () => context.go('/menu'),
           ),
         ),
         Expanded(
@@ -339,6 +360,7 @@ final class _HomeQuickActions extends StatelessWidget {
             icon: Icons.cake_outlined,
             color: SmartCoffeeTokens.caramel,
             label: localizations.homeQuickBakery,
+            onTap: () => context.go('/menu'),
           ),
         ),
         Expanded(
@@ -347,6 +369,7 @@ final class _HomeQuickActions extends StatelessWidget {
             icon: Icons.confirmation_number_outlined,
             color: _homeBlush,
             label: localizations.homeQuickCoupon,
+            onTap: () => context.push('/coupons'),
           ),
         ),
         Expanded(
@@ -355,6 +378,7 @@ final class _HomeQuickActions extends StatelessWidget {
             icon: Icons.workspace_premium_outlined,
             color: _homeTealDeep,
             label: localizations.homeQuickMembership,
+            onTap: () => context.push('/membership'),
           ),
         ),
       ],
@@ -368,44 +392,53 @@ final class _HomeQuickAction extends StatelessWidget {
     required this.icon,
     required this.color,
     required this.label,
+    required this.onTap,
   });
 
   final Key actionKey;
   final IconData icon;
   final Color color;
   final String label;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Column(
+    return InkWell(
       key: actionKey,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: SmartCoffeeTokens.touchTarget,
-          height: SmartCoffeeTokens.touchTarget,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(SmartCoffeeTokens.radius),
-            border: Border.all(color: SmartCoffeeTokens.border),
-          ),
-          alignment: Alignment.center,
-          child: Icon(icon, color: color, size: 22),
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(SmartCoffeeTokens.radius),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: SmartCoffeeTokens.touchTarget,
+              height: SmartCoffeeTokens.touchTarget,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(SmartCoffeeTokens.radius),
+                border: Border.all(color: SmartCoffeeTokens.border),
+              ),
+              alignment: Alignment.center,
+              child: Icon(icon, color: color, size: 22),
+            ),
+            const SizedBox(height: SmartCoffeeTokens.spacing8),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: SmartCoffeeTokens.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: SmartCoffeeTokens.spacing8),
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.labelSmall?.copyWith(
-            color: SmartCoffeeTokens.textPrimary,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
@@ -472,6 +505,7 @@ final class _HomeFeaturedSection extends StatelessWidget {
                 icon: Icons.local_cafe_outlined,
                 imageColor: _homeBlushSoft,
                 iconColor: _homeBlush,
+                onTap: () => context.push('/product/iced-coffee'),
               ),
             ),
             SizedBox(
@@ -483,6 +517,7 @@ final class _HomeFeaturedSection extends StatelessWidget {
                 icon: Icons.cake_outlined,
                 imageColor: const Color(0xFFF1E8D8),
                 iconColor: SmartCoffeeTokens.caramel,
+                onTap: () => context.push('/product/croissant'),
               ),
             ),
           ],
@@ -500,6 +535,7 @@ final class _HomeProductCard extends StatelessWidget {
     required this.icon,
     required this.imageColor,
     required this.iconColor,
+    required this.onTap,
   });
 
   final Key cardKey;
@@ -508,54 +544,63 @@ final class _HomeProductCard extends StatelessWidget {
   final IconData icon;
   final Color imageColor;
   final Color iconColor;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Container(
+    return InkWell(
       key: cardKey,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(SmartCoffeeTokens.radius),
-        border: Border.all(color: SmartCoffeeTokens.border),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            height: 88,
-            color: imageColor,
-            alignment: Alignment.center,
-            child: Icon(icon, size: 40, color: iconColor),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(SmartCoffeeTokens.spacing12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: SmartCoffeeTokens.coffeeBrown,
-                    fontWeight: FontWeight.w700,
-                  ),
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(SmartCoffeeTokens.radius),
+      child: Ink(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(SmartCoffeeTokens.radius),
+          border: Border.all(color: SmartCoffeeTokens.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              height: 88,
+              decoration: BoxDecoration(
+                color: imageColor,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(SmartCoffeeTokens.radius - 1),
                 ),
-                const SizedBox(height: SmartCoffeeTokens.spacing4),
-                Text(
-                  previewLabel,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: SmartCoffeeTokens.textSecondary,
-                  ),
-                ),
-              ],
+              ),
+              alignment: Alignment.center,
+              child: Icon(icon, size: 40, color: iconColor),
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.all(SmartCoffeeTokens.spacing12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: SmartCoffeeTokens.coffeeBrown,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: SmartCoffeeTokens.spacing4),
+                  Text(
+                    previewLabel,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: SmartCoffeeTokens.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -598,9 +643,13 @@ final class _HomePreviewNotice extends StatelessWidget {
 }
 
 final class _HomeBottomNavigation extends StatelessWidget {
-  const _HomeBottomNavigation({required this.localizations});
+  const _HomeBottomNavigation({
+    required this.localizations,
+    required this.onSelected,
+  });
 
   final AppLocalizations localizations;
+  final ValueChanged<int> onSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -612,7 +661,7 @@ final class _HomeBottomNavigation extends StatelessWidget {
       ),
       child: NavigationBar(
         selectedIndex: 0,
-        onDestinationSelected: null,
+        onDestinationSelected: onSelected,
         backgroundColor: Colors.white,
         indicatorColor: const Color(0xFFE3EFEA),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,

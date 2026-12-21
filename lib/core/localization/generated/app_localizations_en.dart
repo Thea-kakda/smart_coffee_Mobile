@@ -296,4 +296,304 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRecoveryBody => 'We couldn\'t safely restore your previous session. Sign in again to continue.';
+
+  @override
+  String get menuTitle => 'Menu';
+
+  @override
+  String get menuSubtitle => 'Explore coffee, bakery, and seasonal favorites.';
+
+  @override
+  String get menuCategoryAll => 'All';
+
+  @override
+  String get menuCategoryCoffee => 'Coffee';
+
+  @override
+  String get menuCategoryBakery => 'Bakery';
+
+  @override
+  String get menuCategoryTea => 'Tea';
+
+  @override
+  String get menuCategorySeasonal => 'Seasonal';
+
+  @override
+  String get productDetailTitle => 'Product details';
+
+  @override
+  String get productSizeLabel => 'Size';
+
+  @override
+  String get productSugarLabel => 'Sugar';
+
+  @override
+  String get productIceLabel => 'Ice';
+
+  @override
+  String get productAddToCart => 'Add to cart';
+
+  @override
+  String get productPreviewNotice => 'Preview only — product options and availability are not live.';
+
+  @override
+  String get storeLocationTitle => 'Store location';
+
+  @override
+  String get storeLocationSubtitle => 'Find a SMART Coffee branch near you.';
+
+  @override
+  String get storeOpenLabel => 'Preview hours';
+
+  @override
+  String get storeDirectionsAction => 'Directions preview';
+
+  @override
+  String get cartTitle => 'Cart';
+
+  @override
+  String get cartEmptyTitle => 'Your cart is empty';
+
+  @override
+  String get cartEmptyBody => 'Items you add will appear here when ordering is connected.';
+
+  @override
+  String get cartCheckoutAction => 'Review order';
+
+  @override
+  String get confirmOrderTitle => 'Confirm order';
+
+  @override
+  String get confirmOrderSubtitle => 'Review your pickup details before placing an order.';
+
+  @override
+  String get confirmOrderPlaceAction => 'Place order preview';
+
+  @override
+  String get deliveryTitle => 'Delivery';
+
+  @override
+  String get deliverySubtitle => 'Choose how you want to receive your order.';
+
+  @override
+  String get deliveryPickup => 'Pickup';
+
+  @override
+  String get deliveryDelivery => 'Delivery';
+
+  @override
+  String get paymentStatusTitle => 'Payment status';
+
+  @override
+  String get paymentStatusSuccess => 'Payment preview';
+
+  @override
+  String get paymentStatusPending => 'No real payment was processed.';
+
+  @override
+  String get paymentStatusBackHome => 'Back to home';
+
+  @override
+  String get topUpTitle => 'Top up';
+
+  @override
+  String get topUpSubtitle => 'Wallet top-up preview. No real balance or transaction is created.';
+
+  @override
+  String get topUpAmountLabel => 'Amount';
+
+  @override
+  String get topUpAction => 'Continue preview';
+
+  @override
+  String get couponsTitle => 'Coupons';
+
+  @override
+  String get couponsSubtitle => 'Available offers will appear here when promotions are connected.';
+
+  @override
+  String get couponsEmpty => 'No coupons available in this preview.';
+
+  @override
+  String get membershipTitle => 'Membership';
+
+  @override
+  String get membershipSubtitle => 'Loyalty benefits preview. No real points or tier data.';
+
+  @override
+  String get membershipPointsLabel => 'Points preview';
+
+  @override
+  String get membershipTierLabel => 'Tier preview';
+
+  @override
+  String get orderHistoryTitle => 'Order history';
+
+  @override
+  String get orderHistoryEmpty => 'No orders yet. Your order history will appear here.';
+
+  @override
+  String get accountTitle => 'Account';
+
+  @override
+  String get accountProfile => 'My profile';
+
+  @override
+  String get accountSecurity => 'Security';
+
+  @override
+  String get accountHelp => 'Help center';
+
+  @override
+  String get accountFeedback => 'Feedback';
+
+  @override
+  String get accountAbout => 'About us';
+
+  @override
+  String get profileTitle => 'My profile';
+
+  @override
+  String get profileNameLabel => 'Name';
+
+  @override
+  String get profileEmailLabel => 'Email';
+
+  @override
+  String get profilePhoneLabel => 'Phone';
+
+  @override
+  String get profileSaveAction => 'Save preview';
+
+  @override
+  String get securityTitle => 'Security';
+
+  @override
+  String get securityChangePassword => 'Change password';
+
+  @override
+  String get securitySessions => 'Session management';
+
+  @override
+  String get changePasswordTitle => 'Change password';
+
+  @override
+  String get changePasswordCurrent => 'Current password';
+
+  @override
+  String get changePasswordNew => 'New password';
+
+  @override
+  String get changePasswordConfirm => 'Confirm new password';
+
+  @override
+  String get changePasswordAction => 'Update preview';
+
+  @override
+  String get helpCenterTitle => 'Help center';
+
+  @override
+  String get helpCenterSubtitle => 'Find answers to common questions.';
+
+  @override
+  String get feedbackTitle => 'Feedback';
+
+  @override
+  String get feedbackSubtitle => 'Tell us about your experience.';
+
+  @override
+  String get feedbackMessageLabel => 'Message';
+
+  @override
+  String get feedbackSubmitAction => 'Send preview';
+
+  @override
+  String get aboutUsTitle => 'About us';
+
+  @override
+  String get aboutUsBody => 'SMART Coffee & Bakery brings handcrafted coffee and fresh bakery moments together.';
+
+  @override
+  String get previewActionUnavailable => 'This action is a design preview and is not connected yet.';
+
+  @override
+  String get previewDataNotice => 'Preview only — no live account, order, payment, or loyalty data.';
+
+  @override
+  String get previewActionLabel => 'Preview';
+
+  @override
+  String get couponPreviewCode => 'WELCOME10';
+
+  @override
+  String get cartIcedCoffeeOptions => 'Medium - 50% sugar';
+
+  @override
+  String get cartCroissantPreview => 'Bakery preview';
+
+  @override
+  String get orderTotalLabel => 'Total';
+
+  @override
+  String get membershipTierPreview => 'Gold preview';
+
+  @override
+  String get membershipPointsPreview => '--';
+
+  @override
+  String get storePreviewToulKork => 'SMART Coffee - Toul Kork';
+
+  @override
+  String get storePreviewBkk1 => 'SMART Coffee - BKK1';
+
+  @override
+  String get storePreviewSiemReap => 'SMART Coffee - Siem Reap';
+
+  @override
+  String get storeCityPhnomPenh => 'Phnom Penh';
+
+  @override
+  String get storeCitySiemReap => 'Siem Reap';
+
+  @override
+  String get storeHoursMorningEvening => '07:00 - 21:00';
+
+  @override
+  String get storeHoursLate => '07:00 - 22:00';
+
+  @override
+  String get storeHoursSiemReap => '08:00 - 20:00';
+
+  @override
+  String get helpFaqOrderQuestion => 'How do I place an order?';
+
+  @override
+  String get helpFaqOrderAnswer => 'Ordering will be available when connected to the live service.';
+
+  @override
+  String get helpFaqHoursQuestion => 'Where can I find store hours?';
+
+  @override
+  String get helpFaqHoursAnswer => 'Store hours are shown in the Store Location preview.';
+
+  @override
+  String get helpFaqSupportQuestion => 'How do I contact support?';
+
+  @override
+  String get helpFaqSupportAnswer => 'Support contact will be connected in a future release.';
+
+  @override
+  String get paymentStorePreview => 'SMART Coffee';
+
+  @override
+  String get productIceLess => 'Less';
+
+  @override
+  String get productIceNormal => 'Normal';
+
+  @override
+  String get productIceExtra => 'Extra';
+
+  @override
+  String get homeNotificationsTooltip => 'Notifications (preview)';
 }

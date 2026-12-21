@@ -664,6 +664,606 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn\'t safely restore your previous session. Sign in again to continue.'**
   String get sessionRecoveryBody;
+
+  /// No description provided for @menuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get menuTitle;
+
+  /// No description provided for @menuSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore coffee, bakery, and seasonal favorites.'**
+  String get menuSubtitle;
+
+  /// No description provided for @menuCategoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get menuCategoryAll;
+
+  /// No description provided for @menuCategoryCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get menuCategoryCoffee;
+
+  /// No description provided for @menuCategoryBakery.
+  ///
+  /// In en, this message translates to:
+  /// **'Bakery'**
+  String get menuCategoryBakery;
+
+  /// No description provided for @menuCategoryTea.
+  ///
+  /// In en, this message translates to:
+  /// **'Tea'**
+  String get menuCategoryTea;
+
+  /// No description provided for @menuCategorySeasonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasonal'**
+  String get menuCategorySeasonal;
+
+  /// No description provided for @productDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product details'**
+  String get productDetailTitle;
+
+  /// No description provided for @productSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get productSizeLabel;
+
+  /// No description provided for @productSugarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar'**
+  String get productSugarLabel;
+
+  /// No description provided for @productIceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice'**
+  String get productIceLabel;
+
+  /// No description provided for @productAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get productAddToCart;
+
+  /// No description provided for @productPreviewNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview only — product options and availability are not live.'**
+  String get productPreviewNotice;
+
+  /// No description provided for @storeLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Store location'**
+  String get storeLocationTitle;
+
+  /// No description provided for @storeLocationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a SMART Coffee branch near you.'**
+  String get storeLocationSubtitle;
+
+  /// No description provided for @storeOpenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview hours'**
+  String get storeOpenLabel;
+
+  /// No description provided for @storeDirectionsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions preview'**
+  String get storeDirectionsAction;
+
+  /// No description provided for @cartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get cartTitle;
+
+  /// No description provided for @cartEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get cartEmptyTitle;
+
+  /// No description provided for @cartEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Items you add will appear here when ordering is connected.'**
+  String get cartEmptyBody;
+
+  /// No description provided for @cartCheckoutAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Review order'**
+  String get cartCheckoutAction;
+
+  /// No description provided for @confirmOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm order'**
+  String get confirmOrderTitle;
+
+  /// No description provided for @confirmOrderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your pickup details before placing an order.'**
+  String get confirmOrderSubtitle;
+
+  /// No description provided for @confirmOrderPlaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Place order preview'**
+  String get confirmOrderPlaceAction;
+
+  /// No description provided for @deliveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get deliveryTitle;
+
+  /// No description provided for @deliverySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you want to receive your order.'**
+  String get deliverySubtitle;
+
+  /// No description provided for @deliveryPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get deliveryPickup;
+
+  /// No description provided for @deliveryDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get deliveryDelivery;
+
+  /// No description provided for @paymentStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment status'**
+  String get paymentStatusTitle;
+
+  /// No description provided for @paymentStatusSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment preview'**
+  String get paymentStatusSuccess;
+
+  /// No description provided for @paymentStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'No real payment was processed.'**
+  String get paymentStatusPending;
+
+  /// No description provided for @paymentStatusBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get paymentStatusBackHome;
+
+  /// No description provided for @topUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up'**
+  String get topUpTitle;
+
+  /// No description provided for @topUpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet top-up preview. No real balance or transaction is created.'**
+  String get topUpSubtitle;
+
+  /// No description provided for @topUpAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get topUpAmountLabel;
+
+  /// No description provided for @topUpAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue preview'**
+  String get topUpAction;
+
+  /// No description provided for @couponsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupons'**
+  String get couponsTitle;
+
+  /// No description provided for @couponsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available offers will appear here when promotions are connected.'**
+  String get couponsSubtitle;
+
+  /// No description provided for @couponsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No coupons available in this preview.'**
+  String get couponsEmpty;
+
+  /// No description provided for @membershipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get membershipTitle;
+
+  /// No description provided for @membershipSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Loyalty benefits preview. No real points or tier data.'**
+  String get membershipSubtitle;
+
+  /// No description provided for @membershipPointsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Points preview'**
+  String get membershipPointsLabel;
+
+  /// No description provided for @membershipTierLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tier preview'**
+  String get membershipTierLabel;
+
+  /// No description provided for @orderHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order history'**
+  String get orderHistoryTitle;
+
+  /// No description provided for @orderHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet. Your order history will appear here.'**
+  String get orderHistoryEmpty;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountTitle;
+
+  /// No description provided for @accountProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get accountProfile;
+
+  /// No description provided for @accountSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get accountSecurity;
+
+  /// No description provided for @accountHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help center'**
+  String get accountHelp;
+
+  /// No description provided for @accountFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get accountFeedback;
+
+  /// No description provided for @accountAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About us'**
+  String get accountAbout;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get profileNameLabel;
+
+  /// No description provided for @profileEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get profileEmailLabel;
+
+  /// No description provided for @profilePhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get profilePhoneLabel;
+
+  /// No description provided for @profileSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save preview'**
+  String get profileSaveAction;
+
+  /// No description provided for @securityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get securityTitle;
+
+  /// No description provided for @securityChangePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get securityChangePassword;
+
+  /// No description provided for @securitySessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Session management'**
+  String get securitySessions;
+
+  /// No description provided for @changePasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get changePasswordTitle;
+
+  /// No description provided for @changePasswordCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get changePasswordCurrent;
+
+  /// No description provided for @changePasswordNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get changePasswordNew;
+
+  /// No description provided for @changePasswordConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get changePasswordConfirm;
+
+  /// No description provided for @changePasswordAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update preview'**
+  String get changePasswordAction;
+
+  /// No description provided for @helpCenterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help center'**
+  String get helpCenterTitle;
+
+  /// No description provided for @helpCenterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find answers to common questions.'**
+  String get helpCenterSubtitle;
+
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get feedbackTitle;
+
+  /// No description provided for @feedbackSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about your experience.'**
+  String get feedbackSubtitle;
+
+  /// No description provided for @feedbackMessageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get feedbackMessageLabel;
+
+  /// No description provided for @feedbackSubmitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send preview'**
+  String get feedbackSubmitAction;
+
+  /// No description provided for @aboutUsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About us'**
+  String get aboutUsTitle;
+
+  /// No description provided for @aboutUsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'SMART Coffee & Bakery brings handcrafted coffee and fresh bakery moments together.'**
+  String get aboutUsBody;
+
+  /// No description provided for @previewActionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This action is a design preview and is not connected yet.'**
+  String get previewActionUnavailable;
+
+  /// No description provided for @previewDataNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview only — no live account, order, payment, or loyalty data.'**
+  String get previewDataNotice;
+
+  /// No description provided for @previewActionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get previewActionLabel;
+
+  /// No description provided for @couponPreviewCode.
+  ///
+  /// In en, this message translates to:
+  /// **'WELCOME10'**
+  String get couponPreviewCode;
+
+  /// No description provided for @cartIcedCoffeeOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium - 50% sugar'**
+  String get cartIcedCoffeeOptions;
+
+  /// No description provided for @cartCroissantPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Bakery preview'**
+  String get cartCroissantPreview;
+
+  /// No description provided for @orderTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get orderTotalLabel;
+
+  /// No description provided for @membershipTierPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold preview'**
+  String get membershipTierPreview;
+
+  /// No description provided for @membershipPointsPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'--'**
+  String get membershipPointsPreview;
+
+  /// No description provided for @storePreviewToulKork.
+  ///
+  /// In en, this message translates to:
+  /// **'SMART Coffee - Toul Kork'**
+  String get storePreviewToulKork;
+
+  /// No description provided for @storePreviewBkk1.
+  ///
+  /// In en, this message translates to:
+  /// **'SMART Coffee - BKK1'**
+  String get storePreviewBkk1;
+
+  /// No description provided for @storePreviewSiemReap.
+  ///
+  /// In en, this message translates to:
+  /// **'SMART Coffee - Siem Reap'**
+  String get storePreviewSiemReap;
+
+  /// No description provided for @storeCityPhnomPenh.
+  ///
+  /// In en, this message translates to:
+  /// **'Phnom Penh'**
+  String get storeCityPhnomPenh;
+
+  /// No description provided for @storeCitySiemReap.
+  ///
+  /// In en, this message translates to:
+  /// **'Siem Reap'**
+  String get storeCitySiemReap;
+
+  /// No description provided for @storeHoursMorningEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'07:00 - 21:00'**
+  String get storeHoursMorningEvening;
+
+  /// No description provided for @storeHoursLate.
+  ///
+  /// In en, this message translates to:
+  /// **'07:00 - 22:00'**
+  String get storeHoursLate;
+
+  /// No description provided for @storeHoursSiemReap.
+  ///
+  /// In en, this message translates to:
+  /// **'08:00 - 20:00'**
+  String get storeHoursSiemReap;
+
+  /// No description provided for @helpFaqOrderQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I place an order?'**
+  String get helpFaqOrderQuestion;
+
+  /// No description provided for @helpFaqOrderAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordering will be available when connected to the live service.'**
+  String get helpFaqOrderAnswer;
+
+  /// No description provided for @helpFaqHoursQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Where can I find store hours?'**
+  String get helpFaqHoursQuestion;
+
+  /// No description provided for @helpFaqHoursAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Store hours are shown in the Store Location preview.'**
+  String get helpFaqHoursAnswer;
+
+  /// No description provided for @helpFaqSupportQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I contact support?'**
+  String get helpFaqSupportQuestion;
+
+  /// No description provided for @helpFaqSupportAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Support contact will be connected in a future release.'**
+  String get helpFaqSupportAnswer;
+
+  /// No description provided for @paymentStorePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'SMART Coffee'**
+  String get paymentStorePreview;
+
+  /// No description provided for @productIceLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get productIceLess;
+
+  /// No description provided for @productIceNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get productIceNormal;
+
+  /// No description provided for @productIceExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra'**
+  String get productIceExtra;
+
+  /// No description provided for @homeNotificationsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications (preview)'**
+  String get homeNotificationsTooltip;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

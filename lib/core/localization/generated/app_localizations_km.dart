@@ -133,7 +133,7 @@ class AppLocalizationsKm extends AppLocalizations {
   String get homeQuickBakery => 'នំប៉័ង';
 
   @override
-  String get homeQuickCoupon => 'កូប៉ុង';
+  String get homeQuickCoupon => 'គូប៉ុង';
 
   @override
   String get homeQuickMembership => 'សមាជិក';
@@ -296,4 +296,304 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get sessionRecoveryBody => 'យើងមិនអាចស្ដារសម័យប្រើប្រាស់មុនដោយសុវត្ថិភាពបានទេ។ សូមចូលគណនីម្ដងទៀត។';
+
+  @override
+  String get menuTitle => 'ម៉ឺនុយ';
+
+  @override
+  String get menuSubtitle => 'ស្វែងរកកាហ្វេ នំប៉័ង និងមុខម្ហូបពិសេសតាមរដូវ។';
+
+  @override
+  String get menuCategoryAll => 'ទាំងអស់';
+
+  @override
+  String get menuCategoryCoffee => 'កាហ្វេ';
+
+  @override
+  String get menuCategoryBakery => 'នំប៉័ង';
+
+  @override
+  String get menuCategoryTea => 'តែ';
+
+  @override
+  String get menuCategorySeasonal => 'តាមរដូវ';
+
+  @override
+  String get productDetailTitle => 'ព័ត៌មានផលិតផល';
+
+  @override
+  String get productSizeLabel => 'ទំហំ';
+
+  @override
+  String get productSugarLabel => 'ស្ករ';
+
+  @override
+  String get productIceLabel => 'ទឹកកក';
+
+  @override
+  String get productAddToCart => 'បន្ថែមទៅកន្ត្រក';
+
+  @override
+  String get productPreviewNotice => 'មើលជាមុនប៉ុណ្ណោះ — ជម្រើស និងភាពមានផលិតផលមិនទាន់ផ្ទាល់ទេ។';
+
+  @override
+  String get storeLocationTitle => 'ទីតាំងហាង';
+
+  @override
+  String get storeLocationSubtitle => 'ស្វែងរកសាខា SMART Coffee នៅជិតអ្នក។';
+
+  @override
+  String get storeOpenLabel => 'ម៉ោងសាកល្បង';
+
+  @override
+  String get storeDirectionsAction => 'មើលទិសដៅជាមុន';
+
+  @override
+  String get cartTitle => 'កន្ត្រក';
+
+  @override
+  String get cartEmptyTitle => 'កន្ត្រករបស់អ្នកទទេ';
+
+  @override
+  String get cartEmptyBody => 'ទំនិញដែលអ្នកបន្ថែមនឹងបង្ហាញនៅទីនេះ នៅពេលការកម្ម៉ង់តភ្ជាប់រួច។';
+
+  @override
+  String get cartCheckoutAction => 'ពិនិត្យការកម្ម៉ង់';
+
+  @override
+  String get confirmOrderTitle => 'បញ្ជាក់ការកម្ម៉ង់';
+
+  @override
+  String get confirmOrderSubtitle => 'ពិនិត្យព័ត៌មានទៅយកមុនពេលដាក់ការកម្ម៉ង់។';
+
+  @override
+  String get confirmOrderPlaceAction => 'ដាក់ការកម្ម៉ង់ជាមុន';
+
+  @override
+  String get deliveryTitle => 'ការដឹកជញ្ជូន';
+
+  @override
+  String get deliverySubtitle => 'ជ្រើសរើសរបៀបដែលអ្នកចង់ទទួលការកម្ម៉ង់។';
+
+  @override
+  String get deliveryPickup => 'ទៅយក';
+
+  @override
+  String get deliveryDelivery => 'ដឹកជញ្ជូន';
+
+  @override
+  String get paymentStatusTitle => 'ស្ថានភាពបង់ប្រាក់';
+
+  @override
+  String get paymentStatusSuccess => 'ការមើលជាមុនការបង់ប្រាក់';
+
+  @override
+  String get paymentStatusPending => 'មិនមានការបង់ប្រាក់ពិតប្រាកដត្រូវបានដំណើរការទេ។';
+
+  @override
+  String get paymentStatusBackHome => 'ត្រឡប់ទៅទំព័រដើម';
+
+  @override
+  String get topUpTitle => 'បញ្ចូលប្រាក់';
+
+  @override
+  String get topUpSubtitle => 'ការមើលជាមុនការបញ្ចូលប្រាក់កាបូប។ មិនមានសមតុល្យ ឬប្រតិបត្តិការពិតប្រាកដទេ។';
+
+  @override
+  String get topUpAmountLabel => 'ចំនួនទឹកប្រាក់';
+
+  @override
+  String get topUpAction => 'បន្តការមើលជាមុន';
+
+  @override
+  String get couponsTitle => 'គូប៉ុង';
+
+  @override
+  String get couponsSubtitle => 'ការផ្តល់ជូននឹងបង្ហាញនៅទីនេះ នៅពេលប្រូម៉ូសិនតភ្ជាប់រួច។';
+
+  @override
+  String get couponsEmpty => 'មិនមានគូប៉ុងក្នុងការមើលជាមុននេះទេ។';
+
+  @override
+  String get membershipTitle => 'សមាជិកភាព';
+
+  @override
+  String get membershipSubtitle => 'ការមើលជាមុនអត្ថប្រយោជន៍សមាជិក។ មិនមានពិន្ទុ ឬកម្រិតពិតប្រាកដទេ។';
+
+  @override
+  String get membershipPointsLabel => 'ពិន្ទុជាមុន';
+
+  @override
+  String get membershipTierLabel => 'កម្រិតជាមុន';
+
+  @override
+  String get orderHistoryTitle => 'ប្រវត្តិកម្ម៉ង់';
+
+  @override
+  String get orderHistoryEmpty => 'មិនទាន់មានការកម្ម៉ង់ទេ។ ប្រវត្តិកម្ម៉ង់របស់អ្នកនឹងបង្ហាញនៅទីនេះ។';
+
+  @override
+  String get accountTitle => 'គណនី';
+
+  @override
+  String get accountProfile => 'ប្រវត្តិរូបរបស់ខ្ញុំ';
+
+  @override
+  String get accountSecurity => 'សុវត្ថិភាព';
+
+  @override
+  String get accountHelp => 'មជ្ឈមណ្ឌលជំនួយ';
+
+  @override
+  String get accountFeedback => 'មតិកែលម្អ';
+
+  @override
+  String get accountAbout => 'អំពីយើង';
+
+  @override
+  String get profileTitle => 'ប្រវត្តិរូបរបស់ខ្ញុំ';
+
+  @override
+  String get profileNameLabel => 'ឈ្មោះ';
+
+  @override
+  String get profileEmailLabel => 'អ៊ីមែល';
+
+  @override
+  String get profilePhoneLabel => 'ទូរស័ព្ទ';
+
+  @override
+  String get profileSaveAction => 'រក្សាទុកជាមុន';
+
+  @override
+  String get securityTitle => 'សុវត្ថិភាព';
+
+  @override
+  String get securityChangePassword => 'ប្តូរពាក្យសម្ងាត់';
+
+  @override
+  String get securitySessions => 'គ្រប់គ្រងសម័យប្រើប្រាស់';
+
+  @override
+  String get changePasswordTitle => 'ប្តូរពាក្យសម្ងាត់';
+
+  @override
+  String get changePasswordCurrent => 'ពាក្យសម្ងាត់បច្ចុប្បន្ន';
+
+  @override
+  String get changePasswordNew => 'ពាក្យសម្ងាត់ថ្មី';
+
+  @override
+  String get changePasswordConfirm => 'បញ្ជាក់ពាក្យសម្ងាត់ថ្មី';
+
+  @override
+  String get changePasswordAction => 'ធ្វើបច្ចុប្បន្នភាពជាមុន';
+
+  @override
+  String get helpCenterTitle => 'មជ្ឈមណ្ឌលជំនួយ';
+
+  @override
+  String get helpCenterSubtitle => 'ស្វែងរកចម្លើយសម្រាប់សំណួរទូទៅ។';
+
+  @override
+  String get feedbackTitle => 'មតិកែលម្អ';
+
+  @override
+  String get feedbackSubtitle => 'ប្រាប់យើងអំពីបទពិសោធន៍របស់អ្នក។';
+
+  @override
+  String get feedbackMessageLabel => 'សារ';
+
+  @override
+  String get feedbackSubmitAction => 'ផ្ញើជាមុន';
+
+  @override
+  String get aboutUsTitle => 'អំពីយើង';
+
+  @override
+  String get aboutUsBody => 'SMART Coffee & Bakery នាំមកនូវកាហ្វេឆ្ងាញ់ និងនំប៉័ងថ្មីៗសម្រាប់គ្រប់គ្រា។';
+
+  @override
+  String get previewActionUnavailable => 'សកម្មភាពនេះជាការមើលជាមុនរចនា ហើយមិនទាន់តភ្ជាប់ទេ។';
+
+  @override
+  String get previewDataNotice => 'មើលជាមុនប៉ុណ្ណោះ - មិនមានទិន្នន័យគណនី ការកម្ម៉ង់ ការបង់ប្រាក់ ឬសមាជិកភាពផ្ទាល់ទេ។';
+
+  @override
+  String get previewActionLabel => 'មើលជាមុន';
+
+  @override
+  String get couponPreviewCode => 'WELCOME10';
+
+  @override
+  String get cartIcedCoffeeOptions => 'មធ្យម - ស្ករ ៥០%';
+
+  @override
+  String get cartCroissantPreview => 'នំប៉័ងជាមុន';
+
+  @override
+  String get orderTotalLabel => 'សរុប';
+
+  @override
+  String get membershipTierPreview => 'កម្រិតមាសជាមុន';
+
+  @override
+  String get membershipPointsPreview => '--';
+
+  @override
+  String get storePreviewToulKork => 'SMART Coffee - ទួលគោក';
+
+  @override
+  String get storePreviewBkk1 => 'SMART Coffee - BKK1';
+
+  @override
+  String get storePreviewSiemReap => 'SMART Coffee - សៀមរាប';
+
+  @override
+  String get storeCityPhnomPenh => 'ភ្នំពេញ';
+
+  @override
+  String get storeCitySiemReap => 'សៀមរាប';
+
+  @override
+  String get storeHoursMorningEvening => '07:00 - 21:00';
+
+  @override
+  String get storeHoursLate => '07:00 - 22:00';
+
+  @override
+  String get storeHoursSiemReap => '08:00 - 20:00';
+
+  @override
+  String get helpFaqOrderQuestion => 'តើខ្ញុំដាក់ការកម្ម៉ង់យ៉ាងណា?';
+
+  @override
+  String get helpFaqOrderAnswer => 'ការកម្ម៉ង់នឹងមាននៅពេលភ្ជាប់ជាមួយសេវាផ្ទាល់។';
+
+  @override
+  String get helpFaqHoursQuestion => 'តើខ្ញុំអាចរកម៉ោងហាងនៅឯណា?';
+
+  @override
+  String get helpFaqHoursAnswer => 'ម៉ោងហាងបង្ហាញនៅក្នុងការមើលជាមុនទីតាំងហាង។';
+
+  @override
+  String get helpFaqSupportQuestion => 'តើខ្ញុំទាក់ទងជំនួយយ៉ាងណា?';
+
+  @override
+  String get helpFaqSupportAnswer => 'ការទាក់ទងជំនួយនឹងត្រូវភ្ជាប់នៅកំណែអភិវឌ្ឍន៍បន្ទាប់។';
+
+  @override
+  String get paymentStorePreview => 'SMART Coffee';
+
+  @override
+  String get productIceLess => 'តិច';
+
+  @override
+  String get productIceNormal => 'ធម្មតា';
+
+  @override
+  String get productIceExtra => 'បន្ថែម';
+
+  @override
+  String get homeNotificationsTooltip => 'ការជូនដំណឹង (មើលជាមុន)';
 }
