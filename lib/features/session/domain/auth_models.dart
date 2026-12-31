@@ -71,6 +71,14 @@ final class UserResponse {
     status: requiredApiString(json, 'status'),
   );
 
+  ApiJsonObject toJson() => {
+    'userId': userId,
+    'fullName': fullName,
+    'email': email,
+    'preferredLanguage': preferredLanguage,
+    'status': status,
+  };
+
   final String userId;
   final String fullName;
   final String email;

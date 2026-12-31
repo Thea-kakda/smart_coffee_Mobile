@@ -463,7 +463,37 @@ class AppLocalizationsKm extends AppLocalizations {
   String get profilePhoneLabel => 'ទូរស័ព្ទ';
 
   @override
-  String get profileSaveAction => 'រក្សាទុកជាមុន';
+  String get profileSaveAction => 'រក្សាទុក';
+
+  @override
+  String get profileLoadError => 'មិនអាចផ្ទុកព័ត៌មានគណនីបានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String get profilePhoneHelper => 'បញ្ចូល +855 និងលេខ 8 ឬ 9 ខ្ទង់។ ទុកទំនេរដើម្បីរក្សាលេខចាស់។';
+
+  @override
+  String get profilePhoneInvalid => 'លេខទូរស័ព្ទត្រូវមាន +855 បន្ថែមដោយលេខ 8 ឬ 9 ខ្ទង់។';
+
+  @override
+  String get profileLoyaltyNumberLabel => 'លេខសមាជិកភាព';
+
+  @override
+  String get profileBirthDateLabel => 'ថ្ងៃខែឆ្នាំកំណើត';
+
+  @override
+  String get profileMarketingOptInLabel => 'ទទួលព័ត៌មានផ្សព្វផ្សាយ';
+
+  @override
+  String get profileNotSet => 'មិនទាន់កំណត់';
+
+  @override
+  String get profileCustomerEmpty => 'មិនទាន់មានព័ត៌មានអតិថិជនសម្រាប់គណនីនេះទេ។';
+
+  @override
+  String get profileUpdateError => 'មិនអាចធ្វើបច្ចុប្បន្នភាពព័ត៌មានបានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String get profileSaveSuccess => 'បានធ្វើបច្ចុប្បន្នភាពព័ត៌មានគណនី។';
 
   @override
   String get securityTitle => 'សុវត្ថិភាព';
@@ -596,4 +626,46 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get homeNotificationsTooltip => 'ការជូនដំណឹង (មើលជាមុន)';
+
+  @override
+  String get catalogSelectStorePrompt => 'សូមជ្រើសរើសហាងដើម្បីមើលមុខទំនិញ។';
+
+  @override
+  String get catalogEmpty => 'មិនមានមុខទំនិញនៅហាងនេះទេ។';
+
+  @override
+  String get catalogLoadError => 'មិនអាចផ្ទុកមុខទំនិញបានទេនៅពេលនេះ។';
+
+  @override
+  String get catalogRetry => 'ព្យាយាមម្តងទៀត';
+
+  @override
+  String get catalogLoadMore => 'ផ្ទុកបន្ថែម';
+
+  @override
+  String get catalogUnavailable => 'មិនមាននៅពេលនេះ';
+
+  @override
+  String get catalogAvailable => 'មាន';
+
+  @override
+  String get storeSelectAction => 'ជ្រើសរើសហាង';
+
+  @override
+  String get storeChangeAction => 'ប្តូរហាង';
+
+  @override
+  String get selectedStoreLabel => 'ហាងដែលបានជ្រើសរើស';
+
+  @override
+  String get noStoreSelected => 'មិនបានជ្រើសរើសហាងទេ';
+
+  @override
+  String get storeUnavailable => 'ហាងមិនអាចប្រើបាន';
+
+  @override
+  String get storeSelectionFailed => 'ការជ្រើសរើសហាងបរាជ័យ';
+
+  @override
+  String get cartIntegrationUnavailable => 'ការបញ្ចូលទៅកន្ត្រកមិនទាន់អាចប្រើបានទេ។';
 }

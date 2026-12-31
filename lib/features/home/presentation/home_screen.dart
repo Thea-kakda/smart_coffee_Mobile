@@ -3,6 +3,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/localization/generated/app_localizations.dart';
 import '../../../core/theme/smart_coffee_theme.dart';
+import '../../../core/widgets/product_image.dart';
+import '../../menu/domain/catalog_models.dart';
+import '../../menu/domain/catalog_repository.dart';
+import '../../store/application/selected_store_context.dart';
+import '../../store/domain/store_repository.dart';
+import '../../store/presentation/selected_store_bar.dart';
 
 const _homeTeal = Color(0xFF046D57);
 const _homeTealDeep = Color(0xFF0B715C);
@@ -13,8 +19,113 @@ const _homePreviewSurface = Color(0xFFEFF2EE);
 const _homeWhiteMist = Color(0x14FFFFFF);
 const _homeWhiteSoft = Color(0xD9FFFFFF);
 
-final class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+final class HomeScreen extends StatefulWidget {
+  const HomeScreen({
+    super.key,
+    this.storeContext,
+    this.storeRepository,
+    this.catalogRepository,
+  });
+
+  final SelectedStoreContext? storeContext;
+  final StoreRepository? storeRepository;
+  final CatalogRepository? catalogRepository;
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+final class _HomeScreenState extends State<HomeScreen> {
+  bool _loading = false;
+  bool _hasError = false;
+  List<ProductSummaryResponse> _products = const [];
+  int _lastLoadedEpoch = -1;
+  bool _restoringStore = false;
+
+  bool get _isLive => widget.catalogRepository != null;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.storeContext?.addListener(_onStoreChanged);
+    if (_isLive) {
+      _loadHomeCatalog();
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.storeContext?.removeListener(_onStoreChanged);
+    super.dispose();
+  }
+
+  void _onStoreChanged() {
+    if (!_isLive || _restoringStore) return;
+    final epoch = widget.storeContext?.selectionEpoch ?? 0;
+    if (epoch != _lastLoadedEpoch) {
+      _loadHomeCatalog();
+    }
+  }
+
+  Future<void> _loadHomeCatalog() async {
+    final catalogRepo = widget.catalogRepository;
+    if (catalogRepo == null) return;
+    final storeCtx = widget.storeContext;
+
+    setState(() {
+      _loading = true;
+      _hasError = false;
+    });
+
+    try {
+      if (storeCtx != null &&
+          !storeCtx.hasSelectedStore &&
+          widget.storeRepository != null) {
+        _restoringStore = true;
+        try {
+          await storeCtx.restoreSelectedStore(widget.storeRepository!);
+        } finally {
+          _restoringStore = false;
+        }
+        if (!mounted) return;
+      }
+
+      final storeId = storeCtx?.selectedStoreId;
+      if (storeId == null || storeId.isEmpty) {
+        if (!mounted) return;
+        setState(() {
+          _loading = false;
+          _products = const [];
+        });
+        return;
+      }
+
+      final epoch = storeCtx?.selectionEpoch ?? 0;
+      _lastLoadedEpoch = epoch;
+      final page = await catalogRepo.listCatalog(
+        storeId: storeId,
+        page: 0,
+        size: 6,
+      );
+      if (!mounted) return;
+      if ((storeCtx?.selectionEpoch ?? 0) != epoch) return;
+
+      setState(() {
+        _loading = false;
+        _products = page.items;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _hasError = true;
+      });
+    }
+  }
+
+  void _openStoreLocation() {
+    context.push('/store-location');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,10 +171,47 @@ final class HomeScreen extends StatelessWidget {
                                 const SizedBox(
                                   height: SmartCoffeeTokens.spacing24,
                                 ),
-                                _HomeFeaturedSection(
-                                  localizations: localizations,
-                                  cardWidth: productCardWidth,
-                                ),
+                                if (_isLive &&
+                                    (widget.storeContext?.hasSelectedStore ??
+                                        false)) ...[
+                                  SelectedStoreBar(
+                                    key: const ValueKey(
+                                      'home-selected-store-bar',
+                                    ),
+                                    storeName:
+                                        widget
+                                            .storeContext!
+                                            .selectedStore!
+                                            .storeName,
+                                    changeStoreButtonKey: const ValueKey(
+                                      'home-change-store',
+                                    ),
+                                    onChangeStore: _openStoreLocation,
+                                  ),
+                                  const SizedBox(
+                                    height: SmartCoffeeTokens.spacing16,
+                                  ),
+                                ],
+                                _isLive
+                                    ? _LiveHomeFeaturedSection(
+                                      localizations: localizations,
+                                      cardWidth: productCardWidth,
+                                      loading: _loading,
+                                      hasError: _hasError,
+                                      hasStore:
+                                          widget
+                                              .storeContext
+                                              ?.hasSelectedStore ??
+                                          false,
+                                      products: _products,
+                                      onRetry: _loadHomeCatalog,
+                                      onSelectStore: _openStoreLocation,
+                                      onChangeStore: _openStoreLocation,
+                                    )
+                                    : _HomeFeaturedSection(
+                                      localizations: localizations,
+                                      cardWidth: productCardWidth,
+                                    ),
                                 const SizedBox(
                                   height: SmartCoffeeTokens.spacing16,
                                 ),
@@ -686,6 +834,208 @@ final class _HomeBottomNavigation extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+final class _LiveHomeFeaturedSection extends StatelessWidget {
+  const _LiveHomeFeaturedSection({
+    required this.localizations,
+    required this.cardWidth,
+    required this.loading,
+    required this.hasError,
+    required this.hasStore,
+    required this.products,
+    required this.onRetry,
+    required this.onSelectStore,
+    required this.onChangeStore,
+  });
+
+  final AppLocalizations localizations;
+  final double cardWidth;
+  final bool loading;
+  final bool hasError;
+  final bool hasStore;
+  final List<ProductSummaryResponse> products;
+  final VoidCallback onRetry;
+  final VoidCallback onSelectStore;
+  final VoidCallback onChangeStore;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Flexible(
+              child: Text(
+                localizations.homeFeaturedTitle,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            TextButton(
+              onPressed: () => context.go('/menu'),
+              child: Text(localizations.menuTitle),
+            ),
+          ],
+        ),
+        const SizedBox(height: SmartCoffeeTokens.spacing12),
+        if (loading)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 24),
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (hasError)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(SmartCoffeeTokens.spacing16),
+              child: Column(
+                children: [
+                  Text(localizations.catalogLoadError),
+                  const SizedBox(height: SmartCoffeeTokens.spacing8),
+                  OutlinedButton(
+                    onPressed: onRetry,
+                    child: Text(localizations.catalogRetry),
+                  ),
+                ],
+              ),
+            ),
+          )
+        else if (!hasStore)
+          Card(
+            key: const ValueKey('home-no-store'),
+            child: Padding(
+              padding: const EdgeInsets.all(SmartCoffeeTokens.spacing16),
+              child: Column(
+                children: [
+                  Text(
+                    localizations.noStoreSelected,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: SmartCoffeeTokens.spacing8),
+                  Text(
+                    localizations.catalogSelectStorePrompt,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: SmartCoffeeTokens.spacing12),
+                  OutlinedButton(
+                    key: const ValueKey('home-select-store'),
+                    onPressed: onSelectStore,
+                    child: Text(localizations.storeSelectAction),
+                  ),
+                ],
+              ),
+            ),
+          )
+        else if (products.isEmpty)
+          Card(
+            key: const ValueKey('home-empty-store'),
+            child: Padding(
+              padding: const EdgeInsets.all(SmartCoffeeTokens.spacing16),
+              child: Column(
+                children: [
+                  Text(localizations.catalogEmpty, textAlign: TextAlign.center),
+                  const SizedBox(height: SmartCoffeeTokens.spacing12),
+                  OutlinedButton(
+                    key: const ValueKey('home-empty-change-store'),
+                    onPressed: onChangeStore,
+                    child: Text(localizations.storeChangeAction),
+                  ),
+                ],
+              ),
+            ),
+          )
+        else
+          Wrap(
+            spacing: SmartCoffeeTokens.spacing12,
+            runSpacing: SmartCoffeeTokens.spacing12,
+            children: products
+                .map(
+                  (product) => SizedBox(
+                    width: cardWidth,
+                    child: Card(
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap:
+                            () => context.push('/product/${product.productId}'),
+                        child: Padding(
+                          padding: const EdgeInsets.all(
+                            SmartCoffeeTokens.spacing12,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ProductImage(
+                                imageUrl: product.imageUrl,
+                                width: double.infinity,
+                                height: 100,
+                              ),
+                              const SizedBox(
+                                height: SmartCoffeeTokens.spacing8,
+                              ),
+                              Text(
+                                product.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                product.categoryName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: const Color(0xFF5F6C68),
+                                ),
+                              ),
+                              const SizedBox(
+                                height: SmartCoffeeTokens.spacing4,
+                              ),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      '${product.currencyCode} ${product.price.toStringAsFixed(2)}',
+                                      style: theme.textTheme.labelLarge
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w700,
+                                            color: _homeTeal,
+                                          ),
+                                    ),
+                                  ),
+                                  Icon(
+                                    product.orderable
+                                        ? Icons.check_circle_outline
+                                        : Icons.block_outlined,
+                                    size: 16,
+                                    color:
+                                        product.orderable
+                                            ? _homeTeal
+                                            : const Color(0xFF5F6C68),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+                .toList(growable: false),
+          ),
+      ],
     );
   }
 }

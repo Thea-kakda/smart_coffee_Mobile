@@ -463,7 +463,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePhoneLabel => 'Phone';
 
   @override
-  String get profileSaveAction => 'Save preview';
+  String get profileSaveAction => 'Save';
+
+  @override
+  String get profileLoadError => 'We couldn\'t load your profile. Please try again.';
+
+  @override
+  String get profilePhoneHelper => 'Use +855 with 8 or 9 digits. Leave blank to keep your current number.';
+
+  @override
+  String get profilePhoneInvalid => 'Phone must match +855 followed by 8 or 9 digits.';
+
+  @override
+  String get profileLoyaltyNumberLabel => 'Loyalty number';
+
+  @override
+  String get profileBirthDateLabel => 'Date of birth';
+
+  @override
+  String get profileMarketingOptInLabel => 'Receive marketing updates';
+
+  @override
+  String get profileNotSet => 'Not set';
+
+  @override
+  String get profileCustomerEmpty => 'No customer details are available for this account yet.';
+
+  @override
+  String get profileUpdateError => 'We couldn\'t update your profile. Please try again.';
+
+  @override
+  String get profileSaveSuccess => 'Profile updated.';
 
   @override
   String get securityTitle => 'Security';
@@ -596,4 +626,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeNotificationsTooltip => 'Notifications (preview)';
+
+  @override
+  String get catalogSelectStorePrompt => 'Select a store to browse products.';
+
+  @override
+  String get catalogEmpty => 'No products available at this store.';
+
+  @override
+  String get catalogLoadError => 'Unable to load catalog right now.';
+
+  @override
+  String get catalogRetry => 'Retry';
+
+  @override
+  String get catalogLoadMore => 'Load more';
+
+  @override
+  String get catalogUnavailable => 'Currently unavailable';
+
+  @override
+  String get catalogAvailable => 'Available';
+
+  @override
+  String get storeSelectAction => 'Select Store';
+
+  @override
+  String get storeChangeAction => 'Change Store';
+
+  @override
+  String get selectedStoreLabel => 'Selected Store';
+
+  @override
+  String get noStoreSelected => 'No Store Selected';
+
+  @override
+  String get storeUnavailable => 'Store Unavailable';
+
+  @override
+  String get storeSelectionFailed => 'Store Selection Failed';
+
+  @override
+  String get cartIntegrationUnavailable => 'Cart integration is not available yet.';
 }

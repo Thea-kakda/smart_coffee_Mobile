@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../app/config/app_environment.dart';
+import '../../core/api/authenticated_api_client.dart';
 import '../../core/localization/generated/app_localizations.dart';
 import '../../core/widgets/app_error_view.dart';
 import '../../features/about/presentation/about_us_screen.dart';
@@ -15,20 +16,29 @@ import '../../features/history/presentation/order_history_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/initialization/presentation/initialization_screen.dart';
 import '../../features/membership/presentation/membership_screen.dart';
+import '../../features/menu/data/remote_catalog_repository.dart';
+import '../../features/menu/domain/catalog_repository.dart';
 import '../../features/menu/presentation/menu_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/order/presentation/confirm_order_screen.dart';
 import '../../features/order/presentation/delivery_screen.dart';
 import '../../features/payment/presentation/payment_status_screen.dart';
 import '../../features/product/presentation/product_detail_screen.dart';
+import '../../features/profile/data/remote_profile_repository.dart';
+import '../../features/profile/domain/profile_repository.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/security/presentation/change_password_screen.dart';
 import '../../features/security/presentation/security_screen.dart';
 import '../../features/session/application/session_coordinator.dart';
+import '../../features/session/data/auth_api_service.dart';
+import '../../features/session/data/native_refresh_session_adapter.dart';
 import '../../features/session/domain/session_state.dart';
 import '../../features/session/presentation/authenticated_session_screen.dart';
 import '../../features/session/presentation/session_diagnostics_view.dart';
 import '../../features/session/presentation/session_recovery_screen.dart';
+import '../../features/store/application/selected_store_context.dart';
+import '../../features/store/data/remote_store_repository.dart';
+import '../../features/store/domain/store_repository.dart';
 import '../../features/store/presentation/store_location_screen.dart';
 import '../../features/topup/presentation/topup_screen.dart';
 
@@ -36,7 +46,65 @@ GoRouter createAppRouter({
   required AppEnvironmentResult environment,
   required bool diagnosticsEnabled,
   SessionCoordinator? session,
+  ProfileRepository? profileRepository,
+  SelectedStoreContext? storeContext,
+  StoreRepository? storeRepository,
+  CategoryRepository? categoryRepository,
+  CatalogRepository? catalogRepository,
 }) {
+  AuthenticatedApiClient? sharedApiClient;
+  AuthenticatedApiClient? apiClientForSession() {
+    if (session == null) return null;
+    if (sharedApiClient != null) return sharedApiClient;
+    final env = environment.environment;
+    if (env == null) return null;
+    sharedApiClient = AuthenticatedApiClient(
+      session: session,
+      authApi: AuthApiService(
+        environment: env,
+        refreshSession: NativeRefreshSessionAdapter(),
+      ),
+    );
+    return sharedApiClient;
+  }
+
+  ProfileRepository? resolvedProfileRepository = profileRepository;
+  ProfileRepository? profileRepositoryForSession() {
+    if (resolvedProfileRepository != null) return resolvedProfileRepository;
+    final client = apiClientForSession();
+    if (client == null) return null;
+    resolvedProfileRepository = RemoteProfileRepository(apiClient: client);
+    return resolvedProfileRepository;
+  }
+
+  final resolvedStoreContext = storeContext ?? SelectedStoreContext();
+  StoreRepository? resolvedStoreRepository = storeRepository;
+  StoreRepository? storeRepositoryForSession() {
+    if (resolvedStoreRepository != null) return resolvedStoreRepository;
+    final client = apiClientForSession();
+    if (client == null) return null;
+    resolvedStoreRepository = RemoteStoreRepository(apiClient: client);
+    return resolvedStoreRepository;
+  }
+
+  CategoryRepository? resolvedCategoryRepository = categoryRepository;
+  CategoryRepository? categoryRepositoryForSession() {
+    if (resolvedCategoryRepository != null) return resolvedCategoryRepository;
+    final client = apiClientForSession();
+    if (client == null) return null;
+    resolvedCategoryRepository = RemoteCategoryRepository(apiClient: client);
+    return resolvedCategoryRepository;
+  }
+
+  CatalogRepository? resolvedCatalogRepository = catalogRepository;
+  CatalogRepository? catalogRepositoryForSession() {
+    if (resolvedCatalogRepository != null) return resolvedCatalogRepository;
+    final client = apiClientForSession();
+    if (client == null) return null;
+    resolvedCatalogRepository = RemoteCatalogRepository(apiClient: client);
+    return resolvedCatalogRepository;
+  }
+
   return GoRouter(
     initialLocation: '/',
     refreshListenable: session,
@@ -87,7 +155,7 @@ GoRouter createAppRouter({
       if (status == SessionStatus.authenticated &&
           !authenticatedAllowed.contains(path) &&
           !isProduct) {
-        return '/session';
+        return '/home';
       }
       if (protectedCustomerRoutes.contains(path)) {
         if (status == SessionStatus.unauthenticated) {
@@ -117,18 +185,41 @@ GoRouter createAppRouter({
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
       ),
-      GoRoute(path: '/home', builder: (context, state) => const HomeScreen()),
-      GoRoute(path: '/menu', builder: (context, state) => const MenuScreen()),
+      GoRoute(
+        path: '/home',
+        builder:
+            (context, state) => HomeScreen(
+              storeContext: resolvedStoreContext,
+              storeRepository: storeRepositoryForSession(),
+              catalogRepository: catalogRepositoryForSession(),
+            ),
+      ),
+      GoRoute(
+        path: '/menu',
+        builder:
+            (context, state) => MenuScreen(
+              storeContext: resolvedStoreContext,
+              storeRepository: storeRepositoryForSession(),
+              categoryRepository: categoryRepositoryForSession(),
+              catalogRepository: catalogRepositoryForSession(),
+            ),
+      ),
       GoRoute(
         path: '/product/:id',
         builder:
             (context, state) => ProductDetailScreen(
               productId: state.pathParameters['id'] ?? 'item',
+              storeContext: resolvedStoreContext,
+              catalogRepository: catalogRepositoryForSession(),
             ),
       ),
       GoRoute(
         path: '/store-location',
-        builder: (context, state) => const StoreLocationScreen(),
+        builder:
+            (context, state) => StoreLocationScreen(
+              storeContext: resolvedStoreContext,
+              storeRepository: storeRepositoryForSession(),
+            ),
       ),
       GoRoute(path: '/cart', builder: (context, state) => const CartScreen()),
       GoRoute(
@@ -158,11 +249,19 @@ GoRouter createAppRouter({
       ),
       GoRoute(
         path: '/account',
-        builder: (context, state) => const AccountScreen(),
+        builder:
+            (context, state) => AccountScreen(
+              session: session,
+              profileRepository: profileRepositoryForSession(),
+            ),
       ),
       GoRoute(
         path: '/profile',
-        builder: (context, state) => const ProfileScreen(),
+        builder:
+            (context, state) => ProfileScreen(
+              session: session,
+              profileRepository: profileRepositoryForSession(),
+            ),
       ),
       GoRoute(
         path: '/security',

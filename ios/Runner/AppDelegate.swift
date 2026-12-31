@@ -35,12 +35,43 @@ import Security
           result(FlutterMethodNotImplemented)
         }
       }
+      let preferencesChannel = FlutterMethodChannel(
+        name: "com.smartcoffee.customer/preferences",
+        binaryMessenger: controller.binaryMessenger
+      )
+      preferencesChannel.setMethodCallHandler { call, result in
+        self.handlePreferences(call: call, result: result)
+      }
     }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
   private let keychainService = "com.smartcoffee.customer.refresh-session"
   private let keychainAccount = "refresh-cookie"
+  private let selectedStoreKey = "selected_store_id"
+  private let storeIdPattern = "^[A-Za-z0-9._-]{1,128}$"
+
+  private func handlePreferences(call: FlutterMethodCall, result: FlutterResult) {
+    let defaults = UserDefaults.standard
+    switch call.method {
+    case "readSelectedStoreId":
+      result(defaults.string(forKey: selectedStoreKey))
+    case "storeSelectedStoreId":
+      guard let arguments = call.arguments as? [String: Any],
+            let storeId = arguments["storeId"] as? String,
+            storeId.range(of: storeIdPattern, options: .regularExpression) != nil else {
+        result(FlutterError(code: "INVALID_STORE_ID", message: nil, details: nil))
+        return
+      }
+      defaults.set(storeId, forKey: selectedStoreKey)
+      result(nil)
+    case "clearSelectedStoreId":
+      defaults.removeObject(forKey: selectedStoreKey)
+      result(nil)
+    default:
+      result(FlutterMethodNotImplemented)
+    }
+  }
 
   private func initializeSessionStore(result: FlutterResult) {
     do {

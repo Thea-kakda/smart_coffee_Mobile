@@ -444,4 +444,99 @@ void main() {
       );
     }
   });
+
+  testWidgets('authenticated login lands on home and keeps session route', (
+    tester,
+  ) async {
+    final repo = _RouterTestAuthRepository();
+    final session = SessionCoordinator(repo);
+    addTearDown(session.dispose);
+    final router = createAppRouter(
+      environment: _env(),
+      diagnosticsEnabled: false,
+      session: session,
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(SmartCoffeeApp(router: router));
+    router.go('/login');
+    await tester.pumpAndSettle();
+    await session.login(
+      const LoginRequest(email: 'customer@example.test', password: 'pw'),
+    );
+    await tester.pumpAndSettle();
+    expect(router.routeInformationProvider.value.uri.path, '/home');
+
+    router.go('/session');
+    await tester.pumpAndSettle();
+    expect(router.routeInformationProvider.value.uri.path, '/session');
+    expect(find.text('Signed in'), findsOneWidget);
+  });
+
+  testWidgets('authenticated registration lands on home', (tester) async {
+    final repo = _RouterTestAuthRepository();
+    final session = SessionCoordinator(repo);
+    addTearDown(session.dispose);
+    final router = createAppRouter(
+      environment: _env(),
+      diagnosticsEnabled: false,
+      session: session,
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(SmartCoffeeApp(router: router));
+    router.go('/register');
+    await tester.pumpAndSettle();
+    await session.register(
+      const RegisterRequest(
+        fullName: 'Test Customer',
+        email: 'customer@example.test',
+        password: 'Passw0rd!123',
+        preferredLanguage: 'en',
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(router.routeInformationProvider.value.uri.path, '/home');
+  });
+
+  testWidgets('valid session restoration lands on home', (tester) async {
+    final repo = _RouterTestAuthRepository()..hasCookie = true;
+    final session = SessionCoordinator(repo);
+    addTearDown(session.dispose);
+    final router = createAppRouter(
+      environment: _env(),
+      diagnosticsEnabled: false,
+      session: session,
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(SmartCoffeeApp(router: router));
+    await session.restore();
+    await tester.pumpAndSettle();
+    expect(router.routeInformationProvider.value.uri.path, '/home');
+  });
+
+  testWidgets('logout returns to login and blocks protected routes', (
+    tester,
+  ) async {
+    final repo = _RouterTestAuthRepository();
+    final session = SessionCoordinator(repo);
+    addTearDown(session.dispose);
+    await session.login(
+      const LoginRequest(email: 'customer@example.test', password: 'pw'),
+    );
+    final router = createAppRouter(
+      environment: _env(),
+      diagnosticsEnabled: false,
+      session: session,
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(SmartCoffeeApp(router: router));
+    router.go('/home');
+    await tester.pumpAndSettle();
+    expect(router.routeInformationProvider.value.uri.path, '/home');
+
+    await session.logout();
+    await tester.pumpAndSettle();
+    router.go('/account');
+    await tester.pumpAndSettle();
+    expect(router.routeInformationProvider.value.uri.path, '/login');
+  });
 }

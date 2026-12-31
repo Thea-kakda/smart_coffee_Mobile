@@ -152,6 +152,16 @@ final class SessionCoordinator extends ChangeNotifier
 
   Future<bool> switchAccount() => _endSession(allDevices: false);
 
+  void applyUpdatedUserProfile(UserResponse user) {
+    if (_disposed ||
+        _state.status != SessionStatus.authenticated ||
+        user.status != 'ACTIVE' ||
+        _state.user?.userId != user.userId) {
+      return;
+    }
+    _setState(SessionState(SessionStatus.authenticated, user: user));
+  }
+
   Future<bool> _endSession({required bool allDevices}) async {
     final restoreFlight = _restoreFlight;
     if (restoreFlight != null) {

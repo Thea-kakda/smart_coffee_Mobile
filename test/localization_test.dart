@@ -182,6 +182,20 @@ List<String> _localizedValues(AppLocalizations localizations) {
     localizations.productIceNormal,
     localizations.productIceExtra,
     localizations.homeNotificationsTooltip,
+    localizations.catalogSelectStorePrompt,
+    localizations.catalogEmpty,
+    localizations.catalogLoadError,
+    localizations.catalogRetry,
+    localizations.catalogLoadMore,
+    localizations.catalogUnavailable,
+    localizations.catalogAvailable,
+    localizations.storeSelectAction,
+    localizations.storeChangeAction,
+    localizations.selectedStoreLabel,
+    localizations.noStoreSelected,
+    localizations.storeUnavailable,
+    localizations.storeSelectionFailed,
+    localizations.cartIntegrationUnavailable,
   ];
 }
 

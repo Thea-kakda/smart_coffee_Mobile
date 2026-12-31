@@ -998,8 +998,68 @@ abstract class AppLocalizations {
   /// No description provided for @profileSaveAction.
   ///
   /// In en, this message translates to:
-  /// **'Save preview'**
+  /// **'Save'**
   String get profileSaveAction;
+
+  /// No description provided for @profileLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your profile. Please try again.'**
+  String get profileLoadError;
+
+  /// No description provided for @profilePhoneHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Use +855 with 8 or 9 digits. Leave blank to keep your current number.'**
+  String get profilePhoneHelper;
+
+  /// No description provided for @profilePhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone must match +855 followed by 8 or 9 digits.'**
+  String get profilePhoneInvalid;
+
+  /// No description provided for @profileLoyaltyNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loyalty number'**
+  String get profileLoyaltyNumberLabel;
+
+  /// No description provided for @profileBirthDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get profileBirthDateLabel;
+
+  /// No description provided for @profileMarketingOptInLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive marketing updates'**
+  String get profileMarketingOptInLabel;
+
+  /// No description provided for @profileNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get profileNotSet;
+
+  /// No description provided for @profileCustomerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No customer details are available for this account yet.'**
+  String get profileCustomerEmpty;
+
+  /// No description provided for @profileUpdateError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t update your profile. Please try again.'**
+  String get profileUpdateError;
+
+  /// No description provided for @profileSaveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated.'**
+  String get profileSaveSuccess;
 
   /// No description provided for @securityTitle.
   ///
@@ -1264,6 +1324,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications (preview)'**
   String get homeNotificationsTooltip;
+
+  /// No description provided for @catalogSelectStorePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a store to browse products.'**
+  String get catalogSelectStorePrompt;
+
+  /// No description provided for @catalogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No products available at this store.'**
+  String get catalogEmpty;
+
+  /// No description provided for @catalogLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load catalog right now.'**
+  String get catalogLoadError;
+
+  /// No description provided for @catalogRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get catalogRetry;
+
+  /// No description provided for @catalogLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get catalogLoadMore;
+
+  /// No description provided for @catalogUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently unavailable'**
+  String get catalogUnavailable;
+
+  /// No description provided for @catalogAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get catalogAvailable;
+
+  /// No description provided for @storeSelectAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Store'**
+  String get storeSelectAction;
+
+  /// No description provided for @storeChangeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Store'**
+  String get storeChangeAction;
+
+  /// No description provided for @selectedStoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected Store'**
+  String get selectedStoreLabel;
+
+  /// No description provided for @noStoreSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No Store Selected'**
+  String get noStoreSelected;
+
+  /// No description provided for @storeUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Store Unavailable'**
+  String get storeUnavailable;
+
+  /// No description provided for @storeSelectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Store Selection Failed'**
+  String get storeSelectionFailed;
+
+  /// No description provided for @cartIntegrationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart integration is not available yet.'**
+  String get cartIntegrationUnavailable;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
